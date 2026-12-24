@@ -180,6 +180,6 @@ if __name__ == "__main__":
     )
     try:
         write_png_pil(output)
-    except ImportError:
+    except Exception:
         write_png(output)
     print(f"Wrote {output}")
