@@ -20,6 +20,8 @@ struct TrackerListView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
+                DayloopBackground()
+
                 ScrollView {
                     LazyVStack(spacing: 16) {
                         streakHeader
