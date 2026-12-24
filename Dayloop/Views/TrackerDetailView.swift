@@ -21,7 +21,7 @@ struct TrackerDetailView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     header
-                        .padding(.bottom, 22)
+                        .padding(.bottom, 26)
 
                     treeTitle
 
@@ -36,7 +36,7 @@ struct TrackerDetailView: View {
                     Color.clear.frame(height: 110)
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 10)
+                .padding(.top, 12)
             }
             .scrollIndicators(.hidden)
 
@@ -48,15 +48,21 @@ struct TrackerDetailView: View {
             if let celebrationMessage {
                 VStack {
                     Spacer()
-                    Label(celebrationMessage, systemImage: "party.popper.fill")
-                        .font(.system(size: 16, weight: .heavy, design: .rounded))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .frame(height: 54)
-                        .background(Color.orange.gradient, in: Capsule())
-                        .shadow(color: Color.black.opacity(0.3), radius: 18, y: 8)
-                        .padding(.bottom, 104)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    HStack(spacing: 8) {
+                        Image(systemName: "flame.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.ember)
+                        Text(celebrationMessage)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.paper)
+                    }
+                    .padding(.horizontal, 18)
+                    .frame(minHeight: 48)
+                    .background(Color.ink, in: Capsule())
+                    .shadow(color: Color.ink.opacity(0.22), radius: 16, y: 6)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 104)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
                 .allowsHitTesting(false)
             }
@@ -64,7 +70,7 @@ struct TrackerDetailView: View {
         .navigationTitle(plan.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .tint(Color.ember)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -79,8 +85,11 @@ struct TrackerDetailView: View {
                         Label("Delete tracker", systemImage: "trash")
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle.fill")
-                        .foregroundStyle(.white)
+                    Image(systemName: "ellipsis")
+                        .font(.headline.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Tracker options")
             }
@@ -106,101 +115,126 @@ struct TrackerDetailView: View {
             Text("This removes the tracker, its days, notes, and reminder.")
         }
         .sensoryFeedback(.success, trigger: checkCount)
-        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: celebrationMessage)
+        .animation(.easeInOut(duration: 0.22), value: celebrationMessage)
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 16) {
-                ZStack {
-                    ProgressRing(progress: plan.progress, color: plan.colorOption.color, lineWidth: 10, size: 92)
-                    VStack(spacing: 1) {
-                        Text("\(plan.percentComplete)%")
-                            .font(.system(size: 21, weight: .heavy, design: .rounded))
-                            .foregroundStyle(.white)
-                            .contentTransition(.numericText())
-                        Text("done")
-                            .font(.system(size: 11, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.7))
-                    }
-                }
+    // MARK: Header
 
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 9) {
-                        Image(systemName: plan.iconName)
-                            .font(.system(size: 22, weight: .bold))
-                            .foregroundStyle(plan.colorOption.color)
-                        Text(plan.title)
-                            .font(.system(size: 28, weight: .heavy, design: .rounded))
-                            .foregroundStyle(.white)
-                            .lineLimit(2)
-                    }
-                    Text("\(plan.completedCount) of \(plan.totalDays) days complete")
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.76))
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                Image(systemName: plan.iconName)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(plan.colorOption.color)
+                    .frame(width: 52, height: 52)
+                    .background(plan.colorOption.color.opacity(0.12), in: Circle())
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(plan.title)
+                        .font(.serif(.largeTitle))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(2)
                     Text("\(plan.startDate.formatted(.dateTime.day().month(.abbreviated))) to \(plan.endDate.formatted(.dateTime.day().month(.abbreviated).year()))")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.6))
+                        .font(.subheadline)
+                        .foregroundStyle(Color.inkSecondary)
                 }
                 Spacer(minLength: 0)
             }
 
-            HStack(spacing: 10) {
-                statPill(icon: "flame.fill", value: "\(plan.currentStreak)", label: "current streak", color: .orange)
-                statPill(icon: "trophy.fill", value: "\(plan.bestStreak)", label: "best streak", color: .yellow)
-                statPill(icon: "calendar.badge.checkmark", value: "\(plan.totalDays - plan.completedCount)", label: "days left", color: .teal)
+            VStack(alignment: .leading, spacing: 6) {
+                ProgressBar(progress: plan.progress, color: plan.colorOption.color)
+                Text("\(plan.completedCount) of \(plan.totalDays) days complete · \(plan.percentComplete)%")
+                    .font(.caption.weight(.medium))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.inkSecondary)
+                    .contentTransition(.numericText())
             }
 
-            WeekDots(completedDates: plan.completedDates)
-                .frame(maxWidth: .infinity)
+            statsRow
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Last 7 days")
+                    .font(.caption.weight(.semibold))
+                    .tracking(0.8)
+                    .textCase(.uppercase)
+                    .foregroundStyle(Color.inkSecondary)
+                WeekDots(completedDates: plan.completedDates)
+            }
         }
-        .padding(20)
-        .dayloopCard()
     }
 
-    private func statPill(icon: String, value: String, label: String, color: Color) -> some View {
-        VStack(spacing: 4) {
+    /// Three plain columns separated by hairlines. No pills, no cards.
+    private var statsRow: some View {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(Color.hairline)
+                .frame(height: 1)
+            HStack(alignment: .top, spacing: 0) {
+                statColumn(
+                    value: "\(plan.currentStreak)",
+                    label: "Current streak",
+                    icon: "flame.fill",
+                    iconColor: plan.currentStreak > 0 ? Color.ember : Color.inkSecondary
+                )
+                statDivider
+                statColumn(value: "\(plan.bestStreak)", label: "Best streak")
+                statDivider
+                statColumn(value: "\(max(0, plan.totalDays - plan.completedCount))", label: "Days left")
+            }
+            .padding(.vertical, 14)
+            Rectangle()
+                .fill(Color.hairline)
+                .frame(height: 1)
+        }
+    }
+
+    private var statDivider: some View {
+        Rectangle()
+            .fill(Color.hairline)
+            .frame(width: 1, height: 40)
+    }
+
+    private func statColumn(value: String, label: String, icon: String? = nil, iconColor: Color = .inkSecondary) -> some View {
+        VStack(spacing: 3) {
             HStack(spacing: 5) {
-                Image(systemName: icon)
-                    .foregroundStyle(color)
+                if let icon {
+                    Image(systemName: icon)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(iconColor)
+                }
                 Text(value)
-                    .font(.system(size: 19, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
+                    .font(.serif(.title2))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.ink)
                     .contentTransition(.numericText())
             }
             Text(label)
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.66))
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Color.inkSecondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 11)
-        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 17, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(value) \(label)")
     }
 
+    // MARK: Tree
+
     private var treeTitle: some View {
-        HStack(spacing: 10) {
-            Image(systemName: plan.iconName)
-                .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 42, height: 42)
-                .background(plan.colorOption.gradient, in: Circle())
-                .shadow(color: plan.colorOption.color.opacity(0.45), radius: 10, y: 4)
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(plan.title)
-                    .font(.system(size: 22, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
+                Text("The tree")
+                    .font(.serif(.title3))
+                    .foregroundStyle(Color.ink)
                 Text("Tap a circle to fill the day")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.68))
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Color.inkSecondary)
             }
             Spacer()
-            StreakFlameBadge(streak: plan.currentStreak)
+            StreakFlameBadge(streak: plan.currentStreak, compact: true)
         }
-        .padding(.bottom, 6)
+        .padding(.bottom, 8)
     }
 
     private func treeRow(day: TrackerDay, isFirst: Bool, isLast: Bool) -> some View {
@@ -210,71 +244,72 @@ struct TrackerDetailView: View {
                 VStack(spacing: 0) {
                     Rectangle()
                         .fill(trunkColor(above: day))
-                        .frame(width: 4)
+                        .frame(width: 2)
                         .frame(maxHeight: .infinity)
                         .opacity(isFirst ? 0 : 1)
                     Rectangle()
                         .fill(trunkColor(below: day))
-                        .frame(width: 4)
+                        .frame(width: 2)
                         .frame(maxHeight: .infinity)
                         .opacity(isLast ? 0 : 1)
                 }
-                .frame(width: 4)
+                .frame(width: 2)
 
                 FillCheckbox(
                     isChecked: day.isCompleted,
                     color: plan.colorOption.color,
-                    size: day.isToday ? 42 : 36
+                    size: day.isToday ? 38 : 32
                 ) {
                     toggle(day)
                 }
                 .overlay {
-                    if day.isToday && !day.isCompleted {
+                    if day.isToday {
                         Circle()
-                            .strokeBorder(plan.colorOption.color.opacity(0.85), lineWidth: 2)
-                            .frame(width: 52, height: 52)
+                            .strokeBorder(Color.ember, lineWidth: 1.5)
+                            .frame(width: 50, height: 50)
                     }
                 }
             }
-            .frame(width: 56)
+            .frame(width: 52)
             .frame(maxHeight: .infinity)
 
-            // Branch
-            Rectangle()
-                .fill(day.isCompleted ? plan.colorOption.color : Color.white.opacity(0.28))
-                .frame(width: 24, height: 4)
-                .clipShape(Capsule())
+            // Curved branch from the trunk to the day.
+            BranchShape()
+                .stroke(
+                    day.isCompleted ? plan.colorOption.color : Color.hairline,
+                    style: StrokeStyle(lineWidth: day.isCompleted ? 2.5 : 2, lineCap: .round)
+                )
+                .frame(width: 26, height: 44)
 
-            // Day card
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
+            // Day content, directly on the paper. Today gets a faint ember wash.
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text("Day \(day.dayNumber)")
-                            .font(.system(size: 18, weight: .heavy, design: .rounded))
-                            .foregroundStyle(.white.opacity(day.isFuture && !day.isCompleted ? 0.62 : 1))
+                            .font(.headline.weight(.semibold))
+                            .foregroundStyle(day.isFuture && !day.isCompleted ? Color.inkSecondary : Color.ink)
                         if day.isToday {
-                            Text("TODAY")
-                                .font(.system(size: 10, weight: .heavy, design: .rounded))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(plan.colorOption.gradient, in: Capsule())
+                            Text("Today")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Color.ember)
                         }
                         if day.isCompleted {
-                            Image(systemName: "checkmark.seal.fill")
-                                .foregroundStyle(.green)
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color.doneGreen)
                                 .accessibilityHidden(true)
                         }
                     }
 
                     Text(day.date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.66))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Color.inkSecondary)
 
                     if !day.note.isEmpty {
                         Text(day.note)
-                            .font(.system(size: 13, weight: .medium, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.78))
+                            .font(.subheadline)
+                            .italic()
+                            .foregroundStyle(Color.inkSecondary)
                             .lineLimit(2)
                     }
                 }
@@ -285,46 +320,36 @@ struct TrackerDetailView: View {
                     noteDay = day
                 } label: {
                     Image(systemName: day.note.isEmpty ? "square.and.pencil" : "note.text")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.72))
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(day.note.isEmpty ? Color.inkSecondary : Color.ink)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(day.note.isEmpty ? "Add note for Day \(day.dayNumber)" : "Edit note for Day \(day.dayNumber)")
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 12)
             .background(
-                day.isToday
-                    ? AnyShapeStyle(plan.colorOption.color.opacity(0.24))
-                    : AnyShapeStyle(Color.white.opacity(day.isFuture && !day.isCompleted ? 0.07 : 0.12)),
-                in: RoundedRectangle(cornerRadius: 21, style: .continuous)
+                day.isToday ? Color.ember.opacity(0.07) : Color.clear,
+                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
             )
-            .overlay {
-                RoundedRectangle(cornerRadius: 21, style: .continuous)
-                    .strokeBorder(
-                        day.isToday ? plan.colorOption.color.opacity(0.75) : Color.white.opacity(0.13),
-                        lineWidth: day.isToday ? 1.6 : 1
-                    )
-            }
-            .padding(.vertical, 5)
         }
-        .frame(minHeight: 84)
+        .frame(minHeight: 76)
         .accessibilityElement(children: .contain)
     }
 
     private func trunkColor(above day: TrackerDay) -> Color {
-        day.isCompleted ? plan.colorOption.color : Color.white.opacity(0.28)
+        day.isCompleted ? plan.colorOption.color : Color.hairline
     }
 
     private func trunkColor(below day: TrackerDay) -> Color {
-        day.isCompleted ? plan.colorOption.color : Color.white.opacity(0.28)
+        day.isCompleted ? plan.colorOption.color : Color.hairline
     }
 
     private func toggle(_ day: TrackerDay) {
         let wasComplete = plan.isComplete
-        withAnimation(.spring(response: 0.42, dampingFraction: 0.72)) {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
             day.isCompleted.toggle()
             day.completedAt = day.isCompleted ? Date() : nil
         }
@@ -332,9 +357,9 @@ struct TrackerDetailView: View {
         if day.isCompleted {
             checkCount += 1
             if plan.isComplete && !wasComplete {
-                celebrate(message: "\(plan.title) complete. You did every day.")
+                celebrate(message: "\(plan.title) complete. Every day done.")
             } else if StreakEngine.isMilestone(plan.currentStreak) {
-                celebrate(message: "\(plan.currentStreak)-day streak. The flame is proud.")
+                celebrate(message: "\(plan.currentStreak)-day streak. Keep the loop going.")
             }
         }
 
@@ -351,6 +376,20 @@ struct TrackerDetailView: View {
                 showConfetti = false
             }
         }
+    }
+}
+
+/// A gentle curved branch from the trunk node out to the day row.
+private struct BranchShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let midY = rect.midY
+        path.move(to: CGPoint(x: rect.minX, y: midY))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.maxX, y: midY),
+            control: CGPoint(x: rect.midX, y: midY + 16)
+        )
+        return path
     }
 }
 
@@ -372,6 +411,7 @@ private struct DayNoteEditorView: View {
             Form {
                 Section {
                     TextField("What did you do today?", text: $note, axis: .vertical)
+                        .font(.body)
                         .lineLimit(4...8)
                 } header: {
                     Text("\(planTitle), Day \(day.dayNumber)")
@@ -379,8 +419,11 @@ private struct DayNoteEditorView: View {
                     Text(day.date.formatted(.dateTime.weekday(.wide).day().month(.wide).year()))
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.paper)
             .navigationTitle("Day \(day.dayNumber) Note")
             .navigationBarTitleDisplayMode(.inline)
+            .tint(Color.ember)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -390,7 +433,7 @@ private struct DayNoteEditorView: View {
                         day.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
                         dismiss()
                     }
-                    .fontWeight(.bold)
+                    .fontWeight(.semibold)
                 }
             }
         }

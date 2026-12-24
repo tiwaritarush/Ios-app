@@ -1,8 +1,8 @@
 # Dayloop
 
-A beautiful native iOS todo and streak tracker app built with SwiftUI and SwiftData.
+A native iOS todo and streak tracker app built with SwiftUI and SwiftData, designed as a warm paper notebook: paper background with a faint dot grid, ink text, hairline separators instead of cards, serif display type for greetings and plan titles, and one ember accent reserved for the streak, today, selection, and adding. Dark mode is the same notebook at night.
 
-- **Todo** on the left of the floating Liquid Glass pane: add, edit, search, filter, prioritise, categorise, set due dates and reminders, swipe to complete or delete, and watch your progress ring fill.
+- **Todo** on the left of the floating Liquid Glass pane: add, edit, search, filter with text tabs, prioritise, categorise, set due dates and reminders, and swipe to complete or delete. Rows sit directly on the paper, separated by hairlines, with a thin progress line under the greeting.
 - **Tracker** on the right: name the work (for example `DSA`), choose how many days (for example `10`), pick a start date, color, icon, and daily reminder time. Dayloop builds a tree:
 
 ```text
@@ -15,14 +15,14 @@ DSA
 |_ Day 10
 ```
 
-Each day has a circular checkbox that fills with color, a date label, a today highlight, and an optional note. Plans show a progress ring, percent complete, current streak flame, best streak, and a last-7-days week view. Checking off a milestone streak (3, 7, 14, 21, 30, 50, 100 days) or finishing a plan triggers a confetti celebration that respects Reduce Motion.
+Each day hangs off the trunk on a curved branch, with a circular checkbox that fills when done, a date label, an ember ring on today, and an optional note. Plans show a thin progress line, percent complete, current streak flame, best streak, and a last-7-days week view. Checking off a milestone streak (3, 7, 14, 21, 30, 50, 100 days) or finishing a plan triggers a confetti celebration that respects Reduce Motion.
 
 ## Tech
 
-- SwiftUI, iOS 26 deployment target, real Liquid Glass for the floating Todo/Tracker pane and add buttons (`GlassEffectContainer` and `.glassEffect(...)` in capsule and circle shapes). Content cards use solid translucent surfaces, gradients, and soft shadows, so glass stays where Apple intends it: controls and navigation.
+- SwiftUI, iOS 26 deployment target, real Liquid Glass for the floating Todo/Tracker pane and add buttons (`GlassEffectContainer` and `.glassEffect(...)` in capsule and circle shapes). Content sits on the paper with hairlines and quiet type, so glass stays where Apple intends it: controls and navigation. In the simulator only, an empty store seeds a small demo (a few todos and a DSA tracker on day 5) so screenshots show the real design; it never seeds on a device.
 - SwiftData persistence for todos, tracker plans, and tracker days. No backend, no third-party dependencies, no account needed.
 - UserNotifications local reminders: a daily streak reminder per tracker at your chosen time, and optional due-time reminders for todos. Permission is requested when you enable a reminder, not on first launch. Reminders are cancelled or rescheduled when you edit, complete, or delete items.
-- SF Rounded typography, vibrant indigo/violet/teal/orange palette, spring animations, haptic sensory feedback, dark mode friendly, accessibility labels, and 44pt touch targets.
+- Serif display type with Dynamic Type text styles, a warm paper and ink palette with muted earthy category and plan colors, short state animations that respect Reduce Motion, haptic sensory feedback, first-class dark mode, accessibility labels, and 44pt touch targets.
 - Unit tests for the pure streak engine in `DayloopTests/StreakEngineTests.swift`.
 - Bundle ID: `com.tarush.dayloop`, version 1.0, automatic signing, development team intentionally left blank for you to select.
 
@@ -96,13 +96,14 @@ Dayloop/
   Services/
     StreakEngine.swift      Pure, unit-tested streak logic
     NotificationManager.swift  Local reminder scheduling
-  Components/Components.swift  Background, progress ring, fill checkbox,
-                               streak flame, week dots, confetti, cards
+  Components/Components.swift  Paper theme, dot-grid background, progress
+                               line, fill checkbox, streak flame, week dots,
+                               empty states, confetti
   Views/
     RootView.swift          Liquid Glass Todo/Tracker pane
-    TodoListView.swift      Todo list, filters, search, progress header
+    TodoListView.swift      Todo list, text-tab filters, search, header
     TodoEditorView.swift    Add/edit todo
-    TrackerListView.swift   Streak header and plan cards
+    TrackerListView.swift   Streak header and plan rows
     TrackerEditorView.swift Create/edit tracker (work, days, color, icon, reminder)
     TrackerDetailView.swift Streak tree, day notes, celebration
   Assets.xcassets/          App icon (1024x1024) and accent color

@@ -27,9 +27,9 @@ enum TodoPriority: Int, CaseIterable, Identifiable {
 
     var color: Color {
         switch self {
-        case .low: return .teal
-        case .normal: return .indigo
-        case .high: return .orange
+        case .low: return Color(red: 0.498, green: 0.612, blue: 0.478) // sage
+        case .normal: return Color(red: 0.333, green: 0.404, blue: 0.478) // slate
+        case .high: return .ember
         }
     }
 }
@@ -51,18 +51,19 @@ enum TodoCategory: String, CaseIterable, Identifiable {
         case .work: return "briefcase.fill"
         case .health: return "heart.fill"
         case .home: return "house.fill"
-        case .other: return "sparkles"
+        case .other: return "tray.fill"
         }
     }
 
+    // Muted earthy tones, used for the category dot and icon only.
     var color: Color {
         switch self {
-        case .personal: return .violet
-        case .study: return .indigo
-        case .work: return .blue
-        case .health: return .pink
-        case .home: return .teal
-        case .other: return .orange
+        case .personal: return Color(red: 0.706, green: 0.396, blue: 0.353) // clay rose
+        case .study: return Color(red: 0.333, green: 0.404, blue: 0.478) // slate
+        case .work: return Color(red: 0.478, green: 0.333, blue: 0.408) // plum
+        case .health: return Color(red: 0.373, green: 0.478, blue: 0.243) // moss
+        case .home: return Color(red: 0.651, green: 0.486, blue: 0.239) // ochre brown
+        case .other: return Color(red: 0.541, green: 0.482, blue: 0.388) // taupe
         }
     }
 }
@@ -77,34 +78,33 @@ enum AppColorOption: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String { rawValue.capitalized }
-
-    var color: Color {
+    // Raw values stay as originally stored; only the displayed names and
+    // colors changed, to muted earthy tones.
+    var title: String {
         switch self {
-        case .indigo: return Color(red: 0.35, green: 0.34, blue: 0.95)
-        case .violet: return Color(red: 0.58, green: 0.28, blue: 0.96)
-        case .teal: return Color(red: 0.00, green: 0.72, blue: 0.66)
-        case .orange: return Color(red: 1.00, green: 0.48, blue: 0.10)
-        case .pink: return Color(red: 0.96, green: 0.25, blue: 0.55)
-        case .green: return Color(red: 0.16, green: 0.78, blue: 0.38)
+        case .indigo: return "Slate"
+        case .violet: return "Plum"
+        case .teal: return "Sage"
+        case .orange: return "Ember"
+        case .pink: return "Clay"
+        case .green: return "Moss"
         }
     }
 
-    var gradient: LinearGradient {
-        LinearGradient(
-            colors: [color, color.opacity(0.72)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+    var color: Color {
+        switch self {
+        case .indigo: return Color(red: 0.333, green: 0.404, blue: 0.478) // slate
+        case .violet: return Color(red: 0.478, green: 0.333, blue: 0.408) // plum
+        case .teal: return Color(red: 0.306, green: 0.478, blue: 0.431) // sage-teal
+        case .orange: return .ember
+        case .pink: return Color(red: 0.706, green: 0.396, blue: 0.353) // clay rose
+        case .green: return Color(red: 0.373, green: 0.478, blue: 0.243) // moss
+        }
     }
 
     static func named(_ name: String) -> AppColorOption {
         AppColorOption(rawValue: name) ?? .indigo
     }
-}
-
-extension Color {
-    static let violet = Color(red: 0.58, green: 0.28, blue: 0.96)
 }
 
 @Model

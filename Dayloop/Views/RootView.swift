@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 enum DayloopTab: String, CaseIterable {
@@ -13,6 +14,7 @@ enum DayloopTab: String, CaseIterable {
 }
 
 struct RootView: View {
+    @Environment(\.modelContext) private var modelContext
     @State private var selectedTab: DayloopTab = .todo
 
     var body: some View {
@@ -27,48 +29,135 @@ struct RootView: View {
                     TrackerListView()
                 }
             }
-            .transition(.opacity.combined(with: .scale(scale: 0.985)))
+            .transition(.opacity)
 
             liquidGlassPane
                 .padding(.horizontal, 54)
                 .padding(.bottom, 18)
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: selectedTab)
+        .animation(.easeInOut(duration: 0.2), value: selectedTab)
         .sensoryFeedback(.selection, trigger: selectedTab)
+        .task {
+            DemoSeed.seedIfNeeded(in: modelContext)
+        }
     }
 
-    /// Floating Liquid Glass navigation pane: Todo on the left, Tracker on the right.
+    /// Floating Liquid Glass navigation pane: Todo on the left, Tracker on
+    /// the right. Ember marks the selected tab; the other stays ink.
     private var liquidGlassPane: some View {
         GlassEffectContainer(spacing: 14) {
             HStack(spacing: 10) {
                 ForEach(DayloopTab.allCases, id: \.self) { tab in
+                    let isSelected = selectedTab == tab
                     Button {
                         selectedTab = tab
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: tab.icon)
-                                .font(.system(size: 17, weight: .bold))
+                                .font(.subheadline.weight(.semibold))
                             Text(tab.rawValue)
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                                .font(.subheadline.weight(.semibold))
                         }
-                        .foregroundStyle(selectedTab == tab ? Color.white : Color.white.opacity(0.82))
+                        .foregroundStyle(isSelected ? Color.white : Color.ink)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 54)
+                        .frame(height: 52)
                         .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                     .glassEffect(
-                        selectedTab == tab
-                            ? .regular.tint(tab == .todo ? .indigo : .orange).interactive()
+                        isSelected
+                            ? .regular.tint(.ember).interactive()
                             : .regular.interactive(),
                         in: .capsule
                     )
                     .accessibilityLabel(tab.rawValue)
-                    .accessibilityAddTraits(selectedTab == tab ? [.isSelected] : [])
+                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
             }
             .padding(7)
         }
-        .shadow(color: Color.black.opacity(0.25), radius: 22, y: 10)
+        .shadow(color: Color.ink.opacity(0.16), radius: 18, y: 8)
+    }
+}
+
+/// Demo content for simulator screenshots only. It seeds once, only in the
+/// simulator, and only when the store is completely empty, so it can never
+/// appear on a real device or duplicate itself.
+enum DemoSeed {
+    static func seedIfNeeded(in modelContext: ModelContext) {
+        guard ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] != nil else {
+            return
+        }
+        let todoCount = (try? modelContext.fetchCount(FetchDescriptor<TodoItem>())) ?? 0
+        let planCount = (try? modelContext.fetchCount(FetchDescriptor<TrackerPlan>())) ?? 0
+        guard todoCount == 0, planCount == 0 else { return }
+
+        let calendar = Calendar.current
+        let now = Date()
+        let todayEvening = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: now) ?? now
+        let tomorrowMorning = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: tomorrow) ?? tomorrow
+
+        let graphProblems = TodoItem(
+            title: "Finish graph problems set",
+            notes: "BFS, DFS, topological sort",
+            dueDate: todayEvening,
+            priority: .high,
+            category: .study
+        )
+        let darnitReview = TodoItem(
+            title: "Review Darnit PR comments",
+            notes: "Cache invalidation thread",
+            dueDate: todayEvening,
+            priority: .normal,
+            category: .work
+        )
+        let walk = TodoItem(
+            title: "30 minute walk",
+            priority: .normal,
+            category: .health
+        )
+        walk.isCompleted = true
+        walk.completedAt = calendar.date(byAdding: .hour, value: -1, to: now) ?? now
+        let trainTickets = TodoItem(
+            title: "Book train tickets",
+            notes: "Window seat if there is one",
+            dueDate: tomorrowMorning,
+            priority: .normal,
+            category: .personal
+        )
+        for todo in [graphProblems, darnitReview, walk, trainTickets] {
+            modelContext.insert(todo)
+        }
+
+        // DSA for 10 days, started four days ago: days 1-4 done, today is
+        // day 5 and still open, so the streak reads 4 and Today shows.
+        let startDate = calendar.date(byAdding: .day, value: -4, to: calendar.startOfDay(for: now)) ?? now
+        let plan = TrackerPlan(
+            title: "DSA",
+            totalDays: 10,
+            startDate: startDate,
+            colorName: AppColorOption.orange.rawValue,
+            iconName: "chevron.left.forwardslash.chevron.right",
+            reminderEnabled: false,
+            reminderHour: 20,
+            reminderMinute: 0
+        )
+        modelContext.insert(plan)
+        for dayNumber in 1...10 {
+            let date = calendar.date(byAdding: .day, value: dayNumber - 1, to: startDate) ?? startDate
+            let day = TrackerDay(dayNumber: dayNumber, date: date, plan: plan)
+            if dayNumber <= 4 {
+                day.isCompleted = true
+                day.completedAt = date
+            }
+            if dayNumber == 3 {
+                day.note = "Graphs: BFS and DFS finally clicked."
+            }
+            modelContext.insert(day)
+            plan.days.append(day)
+        }
+
+        try? modelContext.save()
     }
 }

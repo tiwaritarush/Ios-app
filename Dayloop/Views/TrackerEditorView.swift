@@ -59,19 +59,21 @@ struct TrackerEditorView: View {
             Form {
                 Section("The work") {
                     TextField("e.g. DSA", text: $title)
-                        .font(.system(size: 19, weight: .bold, design: .rounded))
+                        .font(.serif(.title2))
+                        .foregroundStyle(Color.ink)
                         .textInputAutocapitalization(.words)
                 }
 
                 Section("How many days?") {
                     HStack {
                         Text("\(totalDays)")
-                            .font(.system(size: 42, weight: .heavy, design: .rounded))
-                            .foregroundStyle(colorOption.color)
+                            .font(.serif(.largeTitle))
+                            .monospacedDigit()
+                            .foregroundStyle(Color.ink)
                             .contentTransition(.numericText())
                         Text(totalDays == 1 ? "day" : "days")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(.secondary)
+                            .font(.body.weight(.medium))
+                            .foregroundStyle(Color.inkSecondary)
                         Spacer()
                         Stepper("Days", value: $totalDays.animation(), in: 1...365)
                             .labelsHidden()
@@ -85,21 +87,25 @@ struct TrackerEditorView: View {
                         in: 1...100,
                         step: 1
                     )
-                    .tint(colorOption.color)
+                    .tint(Color.ember)
 
                     HStack(spacing: 8) {
                         ForEach([7, 10, 21, 30, 100], id: \.self) { preset in
                             Button("\(preset)") {
-                                withAnimation { totalDays = preset }
+                                withAnimation(.easeInOut(duration: 0.2)) { totalDays = preset }
                             }
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
-                            .foregroundStyle(totalDays == preset ? Color.white : colorOption.color)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(totalDays == preset ? Color.white : Color.ink)
                             .frame(maxWidth: .infinity)
-                            .frame(height: 36)
+                            .frame(minHeight: 44)
                             .background(
-                                totalDays == preset ? AnyShapeStyle(colorOption.color.gradient) : AnyShapeStyle(colorOption.color.opacity(0.13)),
+                                totalDays == preset ? Color.ember : Color.surface,
                                 in: Capsule()
                             )
+                            .overlay {
+                                Capsule().strokeBorder(Color.hairline, lineWidth: 1)
+                            }
+                            .contentShape(Capsule())
                             .buttonStyle(.plain)
                             .accessibilityLabel("\(preset) days")
                             .accessibilityAddTraits(totalDays == preset ? [.isSelected] : [])
@@ -127,21 +133,27 @@ struct TrackerEditorView: View {
                     HStack(spacing: 14) {
                         ForEach(AppColorOption.allCases) { option in
                             Button {
-                                withAnimation { colorOption = option }
+                                withAnimation(.easeInOut(duration: 0.2)) { colorOption = option }
                             } label: {
                                 Circle()
-                                    .fill(option.gradient)
-                                    .frame(width: 42, height: 42)
+                                    .fill(option.color)
+                                    .frame(width: 40, height: 40)
                                     .overlay {
                                         if colorOption == option {
                                             Image(systemName: "checkmark")
-                                                .font(.system(size: 16, weight: .heavy))
+                                                .font(.caption.weight(.bold))
                                                 .foregroundStyle(.white)
                                         }
                                     }
+                                    .padding(4)
                                     .overlay {
-                                        Circle().strokeBorder(Color.primary.opacity(colorOption == option ? 0.35 : 0.08), lineWidth: 2)
+                                        Circle()
+                                            .strokeBorder(
+                                                colorOption == option ? Color.ink : Color.clear,
+                                                lineWidth: 2
+                                            )
                                     }
+                                    .contentShape(Circle())
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(option.title)
@@ -156,16 +168,24 @@ struct TrackerEditorView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 12)], spacing: 12) {
                         ForEach(iconChoices, id: \.self) { icon in
                             Button {
-                                withAnimation { iconName = icon }
+                                withAnimation(.easeInOut(duration: 0.2)) { iconName = icon }
                             } label: {
                                 Image(systemName: icon)
-                                    .font(.system(size: 21, weight: .bold))
-                                    .foregroundStyle(iconName == icon ? Color.white : colorOption.color)
+                                    .font(.title3.weight(.semibold))
+                                    .foregroundStyle(iconName == icon ? colorOption.color : Color.inkSecondary)
                                     .frame(width: 52, height: 52)
                                     .background(
-                                        iconName == icon ? AnyShapeStyle(colorOption.color.gradient) : AnyShapeStyle(colorOption.color.opacity(0.13)),
-                                        in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        iconName == icon ? colorOption.color.opacity(0.14) : Color.surface,
+                                        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                                     )
+                                    .overlay {
+                                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                            .strokeBorder(
+                                                iconName == icon ? colorOption.color : Color.hairline,
+                                                lineWidth: 1
+                                            )
+                                    }
+                                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(icon)
@@ -175,15 +195,18 @@ struct TrackerEditorView: View {
                     .padding(.vertical, 4)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.paper)
             .navigationTitle(plan == nil ? "New Tracker" : "Edit Tracker")
             .navigationBarTitleDisplayMode(.inline)
+            .tint(Color.ember)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(plan == nil ? "Create" : "Save") { save() }
-                        .fontWeight(.bold)
+                        .fontWeight(.semibold)
                         .disabled(!canSave)
                 }
             }

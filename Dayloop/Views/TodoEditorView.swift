@@ -35,8 +35,10 @@ struct TodoEditorView: View {
             Form {
                 Section("Todo") {
                     TextField("What needs doing?", text: $title)
-                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                        .font(.serif(.title3))
+                        .foregroundStyle(Color.ink)
                     TextField("Notes", text: $notes, axis: .vertical)
+                        .font(.body)
                         .lineLimit(3...6)
                 }
 
@@ -46,15 +48,24 @@ struct TodoEditorView: View {
                             Button {
                                 category = option
                             } label: {
-                                Label(option.rawValue, systemImage: option.icon)
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                                    .foregroundStyle(category == option ? Color.white : option.color)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 42)
-                                    .background(
-                                        category == option ? AnyShapeStyle(option.color.gradient) : AnyShapeStyle(option.color.opacity(0.14)),
-                                        in: Capsule()
-                                    )
+                                HStack(spacing: 6) {
+                                    Image(systemName: option.icon)
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(category == option ? Color.paper : option.color)
+                                    Text(option.rawValue)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(category == option ? Color.paper : Color.ink)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .frame(minHeight: 44)
+                                .background(
+                                    category == option ? Color.ink : Color.surface,
+                                    in: Capsule()
+                                )
+                                .overlay {
+                                    Capsule().strokeBorder(Color.hairline, lineWidth: 1)
+                                }
+                                .contentShape(Capsule())
                             }
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(category == option ? [.isSelected] : [])
@@ -85,15 +96,18 @@ struct TodoEditorView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.paper)
             .navigationTitle(todo == nil ? "New Todo" : "Edit Todo")
             .navigationBarTitleDisplayMode(.inline)
+            .tint(Color.ember)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
-                        .fontWeight(.bold)
+                        .fontWeight(.semibold)
                         .disabled(!canSave)
                 }
             }
