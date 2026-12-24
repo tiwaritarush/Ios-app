@@ -65,6 +65,8 @@ struct TodoListView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
+                DayloopBackground()
+
                 List {
                     Section {
                         header
@@ -118,7 +120,7 @@ struct TodoListView: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .searchable(text: $searchText, prompt: "Search todos")
+                .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search todos")
 
                 addButton
                     .padding(.trailing, 22)
