@@ -202,7 +202,7 @@ struct TodoListView: View {
     // MARK: Filters
 
     private var filterBar: some View {
-        HStack(spacing: 22) {
+        HStack(spacing: 20) {
             ForEach(TodoFilter.allCases) { option in
                 let isSelected = filter == option
                 Button {
@@ -213,6 +213,8 @@ struct TodoListView: View {
                     VStack(spacing: 6) {
                         Text(option.rawValue)
                             .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                            .lineLimit(1)
+                            .fixedSize()
                             .foregroundStyle(isSelected ? Color.ink : Color.inkSecondary)
                         Rectangle()
                             .fill(isSelected ? Color.ember : Color.clear)

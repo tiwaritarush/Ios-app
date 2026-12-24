@@ -94,7 +94,7 @@ enum DemoSeed {
 
         let calendar = Calendar.current
         let now = Date()
-        let todayEvening = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
+        let todayEvening = calendar.date(byAdding: .hour, value: 3, to: now) ?? now
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: now) ?? now
         let tomorrowMorning = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: tomorrow) ?? tomorrow
 
@@ -108,7 +108,7 @@ enum DemoSeed {
         let darnitReview = TodoItem(
             title: "Review Darnit PR comments",
             notes: "Cache invalidation thread",
-            dueDate: todayEvening,
+            dueDate: tomorrowMorning,
             priority: .normal,
             category: .work
         )
