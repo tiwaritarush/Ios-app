@@ -16,6 +16,8 @@ struct TrackerDetailView: View {
 
     var body: some View {
         ZStack {
+            DayloopBackground()
+
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     header
