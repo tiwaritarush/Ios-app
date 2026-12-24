@@ -1,0 +1,174 @@
+name: Build Dayloop (unsigned IPA)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dayloop-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    name: Test on simulator, build unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate app icon
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/generate_icon.py Dayloop/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          ls -lh Dayloop/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+
+      - name: Select newest Xcode 26+
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Installed Xcode versions:"
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          XCODE_PATH="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode-26*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -z "${XCODE_PATH}" ]; then
+            XCODE_PATH="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+          if [ -z "${XCODE_PATH}" ]; then
+            echo "No Xcode found on this runner." >&2
+            exit 1
+          fi
+          echo "Selecting ${XCODE_PATH}"
+          sudo xcode-select -s "${XCODE_PATH}/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphonesimulator --show-sdk-version
+
+      - name: Show available iPhone simulators
+        shell: bash
+        run: xcrun simctl list devices available | grep -E "iPhone" | head -n 20 || true
+
+      - name: Run unit tests on iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIMULATOR_ID="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          candidates = []
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and device.get("name", "").startswith("iPhone"):
+                      candidates.append(device["udid"])
+          print(candidates[0] if candidates else "")
+          ')"
+          if [ -z "${SIMULATOR_ID}" ]; then
+            echo "No available iPhone simulator found." >&2
+            exit 1
+          fi
+          echo "Using simulator ${SIMULATOR_ID}"
+          echo "SIMULATOR_ID=${SIMULATOR_ID}" >> "${GITHUB_ENV}"
+          xcodebuild test \
+            -project Dayloop.xcodeproj \
+            -scheme Dayloop \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${SIMULATOR_ID}" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Simulator smoke test and screenshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Debug-iphonesimulator/Dayloop.app"
+          if [ ! -d "${APP_PATH}" ]; then
+            echo "Simulator app not found at ${APP_PATH}" >&2
+            find build -name "Dayloop.app" -maxdepth 6 -print || true
+            exit 1
+          fi
+          xcrun simctl boot "${SIMULATOR_ID}" 2>/dev/null || true
+          xcrun simctl bootstatus "${SIMULATOR_ID}" -b
+          xcrun simctl install "${SIMULATOR_ID}" "${APP_PATH}"
+          xcrun simctl launch "${SIMULATOR_ID}" com.tarush.dayloop
+          sleep 6
+          mkdir -p build/smoke
+          xcrun simctl io "${SIMULATOR_ID}" screenshot build/smoke/dayloop-todo.png
+          ls -lh build/smoke/dayloop-todo.png
+
+      - name: Upload simulator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dayloop-simulator-screenshot
+          path: build/smoke/dayloop-todo.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build Release app for real iPhone (unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Dayloop.xcodeproj \
+            -scheme Dayloop \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Dayloop.app"
+          if [ ! -d "${APP_PATH}" ]; then
+            echo "Built app not found at ${APP_PATH}" >&2
+            find build -name "Dayloop.app" -maxdepth 6 -print || true
+            exit 1
+          fi
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload
+          cp -R "${APP_PATH}" build/ipa/Payload/Dayloop.app
+          (
+            cd build/ipa
+            zip -qry ../Dayloop-unsigned.ipa Payload
+          )
+          ls -lh build/Dayloop-unsigned.ipa
+          unzip -l build/Dayloop-unsigned.ipa | head -n 40
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dayloop-unsigned-ipa
+          path: build/Dayloop-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish IPA and screenshot to GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="build-${{ github.run_number }}"
+          NOTES="Unsigned Dayloop IPA from commit ${{ github.sha }}. Sign and install it yourself with your Apple Developer licence (Sideloadly, AltStore, or Xcode). Includes a simulator smoke-test screenshot."
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" build/Dayloop-unsigned.ipa build/smoke/dayloop-todo.png --clobber
+          else
+            gh release create "${TAG}" build/Dayloop-unsigned.ipa build/smoke/dayloop-todo.png \
+              --title "Dayloop build ${{ github.run_number }}" \
+              --notes "${NOTES}"
+          fi
