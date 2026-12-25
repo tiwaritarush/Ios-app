@@ -113,8 +113,8 @@ struct EventsView: View {
     @State private var showSavedOnly = false
     @State private var detailEvent: BiennaleEvent?
 
-    private var saved: Set<String> { Set(savedRaw.split(separator: ",").map(String.init)) }
-    private var attended: Set<String> { Set(attendedRaw.split(separator: ",").map(String.init)) }
+    private var saved: Set<String> { Set(savedRaw.split(separator: ",").map { String($0) }) }
+    private var attended: Set<String> { Set(attendedRaw.split(separator: ",").map { String($0) }) }
 
     private func place(for event: BiennaleEvent) -> Place? {
         if let id = event.placeID { return places.first { $0.id == id } }
