@@ -1,530 +1,321 @@
 {
- "venue": "Purana Qila",
- "center": {
-  "lat": 28.6096,
-  "lng": 77.2437
- },
- "places": [
-  {
-   "id": "swiss-embassy",
-   "name": "Bara Darwaza",
-   "category": "Embassy",
-   "lat": 28.608819,
-   "lng": 77.242203,
-   "description": "Bara Darwaza"
+  "venue": "Purana Qila",
+  "center": {
+    "lat": 28.6096,
+    "lng": 77.2437
   },
-  {
-   "id": "audi",
-   "name": "Panchtattva Pavilion by Seetu Kohli Home",
-   "category": "Partner",
-   "lat": 28.608885,
-   "lng": 77.24302,
-   "description": "Panchtattva Pavilion by Seetu Kohli Home",
-   "detail": "The Panchtattva Museum\nAbout the Project\n\nAn Architectural Exploration of the Five Elements\nDesigned by Sanjay Puri × Seetu Kohli\nRooted in the philosophy of Tat Tvam Asi — You Are That,\nPanchtattva explores the five primordial elements — Prithvi\n(Earth), Jal (Water), Agni (Fire), Vayu (Air) and Akash (Space) —\nthrough architecture, materiality, geometry and spatial\nexperience.\nConceived as five interconnected elliptical pods, the pavilion\nestablishes a fluid architectural vocabulary, creating a continuous\njourney between enclosed exhibition spaces and an open central\ncourtyard.\n\n About the Institution\n\nSeetu Kohli Home is a multidisciplinary architecture, interior\ndesign and luxury lifestyle consultancy with over two decades of\nexpertise in architectural design, bespoke furniture and global\nbrand integration.\nFounded by architect Seetu Kohli, the firm has pioneered India's\nluxury furniture and branded residen.\n\nThe Memory Of Matter; An Exhibition Within Panchatattva (Seetu Kohli Home)\nAbout the Project\n\nThis is a story of modern India through art, design, technology and craftsmanship. The knowledge of making continues to evolve as designers work closely with craftspeople, experimenting with familiar materials and finding new ways to use them.\nDrawing on the Biennale’s theme, Tat Tvam Asi, the exhibition reflects on how human life is part of the natural world, shaped by the same elements. Through the five elements, or Pancha Tattva, it explores the relationship between human making and the natural world, looking at the qualities of materials and how they are transformed.",
-   "artist": "PROJECT CREDITS :  Panchatattva  - Conceptualised and Commissioned by Seetu Kohli Home ;  (Pavilion Design) - Sanjay Puri Architects × Seetu Kohli Home ;  (Lead Architects) - Sanjay Puri, Seetu Kohli ;  (Design Team) - Madhavi Belsare, Arjun Gupta, Payal Raut, Subodh Amin ;  (Execution Team) - The Concept One, FlexStone, Chandan Bhagat ; (Exhibition Curation) - Studio Neon Attic ;  (Art Curation) - Supriya Lahoti ; (Bamboo Grid Screen Installation) - Sagar Deep Singh, Abhimanyu Jacob, Jamyan, Subu, Pranjal Johri, Muzaffar Hussain and Tsewang Stanzin ;  (Furniture & Design) -Lounge Mallika Kohli, Vridhi Batra & Jatin Batra ;  (Graphics) - Sparsh and Debmalya Dutta, Anuvad, Julia & Sita, Space Fiction Studio, Vahe Ensemble, Koitoor, Isha Pimpalkhare (supported by Tao Art Gallery), Ashni Studio, Artisanal Abode, Alex Davis Studio, Rhizome, Objects in Space, Arjun Rathi, Debiprasad Bhunia (supported by Kalakriti Art Gallery) , Rahul Jain & Gunjan Arora (supported by Art Centix Space) , Adigami, Andblack, Vahe Ensemble, Pragati Mathur (supported by Kalakriti Art Gallery) , Ami Shekar, House of Katachi, Curated by Sanjay Puri, Seetu Kohli, Exhibition curator: Studio Neon Attic, Art Curator: Supriya Lahoti",
-   "organisation": "Seetu Kohli Home",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-01-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/19d24d37-644d-448b-b863-5b6ed6bab295.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=audi"
-  },
-  {
-   "id": "event-sher-mandal",
-   "name": "The Infinite Circle",
-   "category": "Event",
-   "lat": 28.608081,
-   "lng": 77.243049,
-   "description": "Event at Sher Mandal.",
-   "detail": "About the Project\n\n The Infinite Circle approaches geometry as a mode of thought rather than a purely formal language. Tracing its manifestations through measurement, proportion, cosmology and movement, the exhibition considers how geometric principles organise space, images, objects and patterns, revealing geometry as both structure and a mode of perception.\n\n About the Institution\n\n Devi Art Foundation was born out of a desire to facilitate the viewership of creative expressions and artistic practices. At its core is a contemporary art collection from India and other parts of South Asia, alongside a significant collection of textiles, crafts and vernacular art traditions from across the region. By presenting art and material practices from across the subcontinent, the Foundation invokes a shared sense of history within the region.",
-   "artist": "Mrs. Lekha Poddar, Co-Founder Devi Art Foundation, Curated by Mayank Mansingh Kaul, Sharan Apparao, Sayantan Maitra Boka, Presented In Collaboration With - Ministry of Culture, Government of India Archaeological Survey of India (ASI), Exhibition Design- Reha Sodhi and Rajat Sodhi, Curatorial Research & Development: Shreya Sharma",
-   "organisation": "Devi Art Foundation",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/37ed6a4e-fece-4548-acfe-dae3cf1339be.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=event-sher-mandal"
-  },
-  {
-   "id": "rmz",
-   "name": "Three Measures of the World",
-   "category": "Partner",
-   "lat": 28.60794,
-   "lng": 77.243191,
-   "description": "Three Measures of the World",
-   "detail": "About the Project\n\nTarshito’s extensive migratory pilgrimages across India ignited a passionate journey, nurturing a valuable repository of diverse Indian folk traditions and deep spiritual understanding, fostering close relationships with craftsmen and infusing new energy into indigenous practices and rare crafts. Amidst fading echoes of cultures lost to time, his sojourns have helped frame a critical archive.\nThis enigmatic figure forges a unique path, merging indigenous essence with contemporary expressions.\n\n About the Institution\n\nEstablished in 1997 by Tunty Chauhan, Threshold has developed a distinct identity defined by curatorial rigour over trends, and sincerity over scale.",
-   "artist": "Tarshito, Curated by Sharan Apparao & Sayantan Maitra Boka",
-   "organisation": "Threshold Art Gallery",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/49f67474-5581-43fa-aaca-4a1fee90d153.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=rmz"
-  },
-  {
-   "id": "pav",
-   "name": "Jhulā: St+art Foundation",
-   "category": "Pavilion",
-   "lat": 28.607344,
-   "lng": 77.244192,
-   "description": "Jhulā: St+art Foundation",
-   "detail": "About the Project\n\nThe Himalayas unfold as a meeting of shifting terrains, living ecosystems and inherited cultural traditions. Drawing from this landscape, the installation reimagines the traditional Jhulā as a pavilion of six swings, tracing a passage through open skies, towering peaks, forests, valleys and rivers. Its printed compositions draw upon the region’s textile heritage, including the geometric rhythms of weaving histories, ornamental arrangements of traditional rugs, and imagery from Himalayan painting and embroidery. Accompanied by suspended wooden beaded tassels and a bed of sand, the installation brings colour, movement and texture into the space. \n\n About the Institution\n\n St+art contributes to urban regeneration and community living through contemporary urban art projects.",
-   "artist": "NABI, Curated by Giulia Ambrogi",
-   "organisation": "St+art India Foundation X Royal Enfield Social Mission",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/511be931-aef7-4cce-96ad-439f5de8c118.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=pav"
-  },
-  {
-   "id": "north-east",
-   "name": "Echoes of the Soil: Return of the Heritage, 2026",
-   "category": "Site",
-   "lat": 28.607182,
-   "lng": 77.243891,
-   "description": "Echoes of the Soil: Return of the Heritage, 2026"
-  },
-  {
-   "id": "event-behind-tricolour",
-   "name": "(AKS) A series of art installations by Vibhor Sogani",
-   "category": "Event",
-   "lat": 28.606773,
-   "lng": 77.244743,
-   "description": "(AKS) A series of art installations by Vibhor Sogani",
-   "detail": "About the Project\n\n अक्स \n\n (AKS) \n\n AKS is an exhibition of installations inspired by the timeless realization: \"You Are That.\"\n\n Through reflective surfaces and fluid forms, the works explore the interplay of reflections, shadows, resemblance, manifestation, echoes, and the passage of time.\n\n As the viewer's image merges with shifting surroundings, the boundary between self and environment begins to dissolve, inviting moments of introspection and deeper awareness.\n\n Immersive, interactive, and engaging, the installations transform observation into participation.\n\n Each encounter becomes unique, revealing that what is perceived outside is often a reflection of what resides within.",
-   "artist": "Vibhor Sogani",
-   "organisation": "VIBHOR SOGANI",
-   "timings": "09:00–22:00",
-   "dates": "2026-11-16 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/13834122-1572-4e0d-a9fa-fcab3e978d91.jpg",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=event-behind-tricolour"
-  },
-  {
-   "id": "serendipity",
-   "name": "BuSHOW - The Many Faces of Hungary",
-   "category": "Event",
-   "lat": 28.607023,
-   "lng": 77.245135,
-   "description": "BuSHOW - The Many Faces of Hungary",
-   "detail": "About the Project\n\n MASKULTURE — प्रतिबिंब (TÜKÖRKÉP): Reflections of Identity, Tradition & Transformation brings Hungary’s traditional Busójárás mask-making heritage into dialogue with contemporary Indian art, creating a unique platform for cultural exchange and artistic exploration.\n\n Through monumental masks, mirrors, assemblage, origami, and light, the project transforms Purana Qila into an immersive space where traditional craftsmanship meets contemporary artistic expression.\n\n At the heart of the project, the mask becomes a language of transformation, while the mirror serves as a reflection of identity.",
-   "artist": "Ajay Kumar Samir, Nalini Misra Tyabji, Nawal Kishore, Ankon Mitra, Nitasha Jaini, Neerja Chandna Peters, Arpitha Reddy, Asit Kumar Patnaik, Sher Singh, Bhuwal Prasad, Pankaj Guru, Gopal Namjoshi, Neerajj Mittra, Trupti Joshi, Curated by Neeraj Mittra",
-   "organisation": "Liszt Institute Hungarian Cultural Centre Delhi",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-03",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/0d44fb21-b588-462f-91e4-99612babd717.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=serendipity"
-  },
-  {
-   "id": "dag",
-   "name": "Through Me Runs the Ancient Water",
-   "category": "Gallery",
-   "lat": 28.607175,
-   "lng": 77.245399,
-   "description": "Through Me Runs the Ancient Water",
-   "detail": "About the Project \n Kaimurai (Abishek Ganesh) presents Through me runs the ancient water, first shown at Raj Mahal Government Girls School, Jodhpur, in a new installation at Humayun Darwaza, Purana Qila. Indigo, red sandstone, khadi, sound and sculpted form compose a meditative shrine to water.\n Supported by Blueprint12 & Nagar Nigam Jodhpur.\n About the Institution \n Founded in 2022 by philanthropist Sana Rezwan, the Public Arts Trust of India (PATI) is a Jodhpur-based non-profit dedicated to democratising arts and culture.",
-   "artist": "Kaimurai (Abishek Ganesh), Curated by Public Arts Trust of India",
-   "organisation": "Public Arts Trust of India (PATI)",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/c93d5751-95c1-4708-a34d-428b3685916e.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=dag"
-  },
-  {
-   "id": "hospitality",
-   "name": "METAPRISIM",
-   "category": "Hospitality",
-   "lat": 28.60731,
-   "lng": 77.245554,
-   "description": "METAPRISIM"
-  },
-  {
-   "id": "amenities",
-   "name": "Turning Point",
-   "category": "Amenities",
-   "lat": 28.607258,
-   "lng": 77.245761,
-   "description": "Turning Point",
-   "detail": "About the Project\n\n The act of becoming is constant negotiation, filled with many choices and decisions. Who takes the decision and for what?\n\n Every work begins with a set of intentions, yet true transformation happens in the friction of making—when thought is forced to take physical form. Here, design, people, and material converge to test and blur their own boundaries. Turning Point is that point where the process of deciding and making dissolves into being.\n\n The work creates an unsettled and partial enclosure to reflect that the designer, user and problem are not separate entities, but different perspectives of the same phenomenon.\n\n At its core lies the response to the concept of Tat Tvam Asi—'Thou art That'—You are not shaping the world.",
-   "artist": "Anant National University, Curated by Anant National University",
-   "organisation": "Anant National University",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/f686c0c3-9c06-45cf-bbb8-f212d6a79ec2.jpg",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=amenities"
-  },
-  {
-   "id": "pav-payal-seema",
-   "name": "A Living Light: Contemporary Indian Craftsmanship",
-   "category": "Pavilion",
-   "lat": 28.608298,
-   "lng": 77.24401,
-   "description": "A Living Light: Contemporary Indian Craftsmanship",
-   "detail": "About the Project\n\nThe exhibition places Indian craftsmanship at the heart of contemporary\ndiscourse. It reads craft through the lens of its materials, tracing a mastery of\nmaking and reinventing from what is found and grown to what is gathered, spun\nand forged: a living light, passed from hand to hand.\n\n About the Institution\n\nJSW Foundation has a long track record and comes from a rich legacy of\nempowering rural communities to enrich their lives since the last three decades.\nJSW Foundation’s focus areas are Health and Nutrition; Education; Water,\nEnvironment and Sanitation; Waste Management; Agriculture; Skills and\nLivelihoods; Sports Promotion; and Art, Culture and Heritage. Through a strong\nfield presence, JSW Foundation operates across 39 districts in 18 states with\npriority on communities around JSW’s core areas of operations.",
-   "artist": "A group show comprising of 36 artists and studios, Curated by Ritu Sethi & Siddhant Beriwal",
-   "organisation": "JSW FOUNDATION",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-22",
-   "imageURL": "/assets/images/venues/no_image.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=pav-payal-seema"
-  },
-  {
-   "id": "dhoomil",
-   "name": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH",
-   "category": "Gallery",
-   "lat": 28.609084,
-   "lng": 77.243438,
-   "description": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH"
-  },
-  {
-   "id": "student-entry",
-   "name": "36 Positions by Navid Tschopp",
-   "category": "Entry",
-   "lat": 28.609276,
-   "lng": 77.244063,
-   "description": "36 Positions by Navid Tschopp",
-   "detail": "About the Project\n\n 36 Positions, an installation by Swiss-Iranian artist Navid Tschopp, places the\nvisitor in a double position: observing the field while simultaneously becoming\npart of it.\n\n Moving from chair to chair transforms perception into a bodily act; with each step, the physical viewpoint shifts, as does the constellation of words encountered. Sitting interrupts this movement, creating a temporary position from which to observe, reflect, or simply let the mind wander. The work oscillates between movement and stillness, distance and involvement, between taking a position and leaving it again. In this continual shifting, the visitor’s body becomes both a means of experiencing the work and a constitutive element within it.\n\n Come and take a seat. Move from chair to chair, explore the words, shift your perspective, and become part of the work.",
-   "artist": "Navid Tschopp, Curated by The Embassy of Switzerland in India and Bhutan",
-   "organisation": "The Embassy of Switzerland in India and Bhutan",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-15",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/997ca310-ff19-4bf5-b348-5a1134884322.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=student-entry"
-  },
-  {
-   "id": "student-ardee",
-   "name": "Between Stone and Soil",
-   "category": "Entry",
-   "lat": 28.609288,
-   "lng": 77.246017,
-   "description": "Between Stone and Soil",
-   "detail": "About the Project\n A hill is cut open. Elsewhere, a house stands submerged. These two sights shape Between Stone and Water, which brings together Fileona Dkhar and Sewali Deka. Dkhar assembles a terrain of stones with moving images of hills cut in Meghalaya, the raw material of roads and homes. Deka's pool holds a house drawn from Assam's recurring floods, in a landscape of rivers, embankments and settlement. One work excavates; the other inundates. Each shows ground reshaped by how we build and where we live. Installed in a vaulted chamber at Purana Qila, whose earth has long been dug for traces of the past, the works ask where else history might reside. Between stone and water, the past is neither buried nor secured.",
-   "artist": "Fileona Dkhar, Sewali Deka, Team: Curatorial Assistant: Anoushka Gogoi,  Lighting Designer: Chaitanya Sachdeva, Production: Imamuddin and team, Design Partners: Tribolt and Jaipur Rugs, Curated by Wribhu Borphukon",
-   "organisation": "NE:SE - NorthEast:SouthEast",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/005fcdb9-916f-4734-bd03-6fe6de493d6f.jpg",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=student-ardee"
-  },
-  {
-   "id": "pati",
-   "name": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)",
-   "category": "Site",
-   "lat": 28.609318,
-   "lng": 77.24544,
-   "description": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)",
-   "detail": "Sacred Waters: Chhath Puja And Pind Daan\nAbout the Project\n\n The Sacred Water: Chhath Puja and Pind Daan explores Bihar’s living ritual traditions through two sacred practices—Chhath Puja and Pind Daan at Gaya. Tracing the journey from tangible to intangible heritage, it brings together archaeology, material culture, oral traditions, immersive displays, and digital storytelling to reveal continuity, community participation, and intergenerational transmission.\n\n About the Institution\n\n Located in the capital city of Patna, Bihar Museum is a world-class institution and occupies a prominent place among the major cultural and tourist attractions of Bihar and India.\n\nSwarnim\nAbout the Project\n\nSwarnim Gilded Horizons considers gold as an expression of light\nwithin India’s cultural imagination. Beginning with textiles, the\nexhibition moves through craft, ritual and spiritual thought to\nexplore the relationship between material and meaning. It brings\ntogether inherited knowledge, sensory experience and\ncontemporary interpretation, revealing how traditions can transform\nwhile retaining their essence.\n\nDialogues Across Time: The Golden Rising A Golden Voyage Across Time Illuminating The Oneness Of All Existence\nAbout the Project\n\n The Golden Rising exhibition at the India Biennial, themed around Tat Tvam Asi (\"That Thou Art\"), explores the profound interconnectedness between humanity, nature, and the cosmos using gold, natural resources, and historical artefacts.\n\n By examining gold as both a precious material and a cultural symbol, the exhibition traces complex histories of extraction, craftsmanship, colonial expansion, and spiritual devotion.",
-   "artist": "Ashiesh Shah, Adya Chaturvedi, Anjul Bhandari, Anuradha Chandrashekhar and Padmini Govind, Asif Shaikh, Chiaki Maki, Dr. Rohini Arora, Gajam Anjjaih and Gajam Govardhana, Geeta Patil, Gaurav Gupta, Jagrity Phukan, Lakshmi Madhavan, Pankhuri Soni & Anjali Jhunja, Rahul Jain, Sumakshi Singh, Swati Agarwal & Sunaina Jalan, Waseem Ahmed, Arunkumar HG, Pooja Iranna, G. R. Iranna, Shivani Aggarwal, Veer Munshi, Megha Joshi, Manisha Gera Baswani, Debasish Mukherjee, M. Pravat, Tara Sabharwal, Chandan Savio Gomes, Siri Devi Khandavilli, Dipalee Daroz, Baiju Parthan, Curated by Ashok Kumar Sinha (Additional Director), Vishi Upadhyay, Lavina Baldota, Director, Dr. Satarupa Bhattacharya",
-   "organisation": "Bihar Museum",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/132700e5-be93-4293-81d8-9fa4eb7e0f34.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=pati"
-  },
-  {
-   "id": "skh-vip",
-   "name": "The Charpai Project and Hakchang—Polang",
-   "category": "Site",
-   "lat": 28.609595,
-   "lng": 77.244374,
-   "description": "The Charpai Project and Hakchang—Polang",
-   "detail": "Charpai Sarai\nAbout the Project\n\n Commissioned by Serendipity Arts, the Charpai Project celebrates sustainable design and the Indian spirit of jugaad. Featuring hand-woven panels crafted by traditional artisans from recycled food wrappers and ropes, alongside upcycled Tetra Pak panels mounted on scaffolding, the installation transforms urban waste into art and utility through traditional craft and material innovation.\n\n About the Institution\n\n Serendipity Arts is a not-for-profit foundation nurturing artistic practice, research, and cross-cultural dialogue across South Asia. It believes the arts have the power to foster empathy, curiosity, and meaningful connection, and everything it does is guided by that conviction.\n\nHakchang—Polang\nAbout the Project\n\nHakchang—Polang (Body Vessel) is a contemporary performance art piece from Manipur, India, coming to Delhi in February 2027. In 2026, it gained significant international attention as part of the collateral and extended programming associated with the India Pavilion at the 61st La Biennale di Venezia.\n\n About the Institution\n\nSerendipity Arts is a not-for-profit foundation nurturing artistic practice, research, and cross-cultural dialogue across South Asia. It believes the arts have the power to foster empathy, curiosity, and meaningful connection, and everything it does is guided by that conviction. Through grants, residencies, collaborative projects, and art writing initiatives, Serendipity Arts supports emerging and established artists working across disciplines, from visual arts and music to theatre, dance, craft, photography, and beyond.",
-   "artist": "Ayush Kasliwal and Ramayudh (Charpai Project), Surjit Nongmeikapam (Director, Hakchang Polang, Performance), Surjit Nongmeikapam (Director, Hakchang—Polang, Performance), Curated by Serendipity Arts",
-   "organisation": "Serendipity Arts Foundation",
-   "timings": "09:00–22:00",
-   "dates": "2026-11-15 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/f1e0ba28-aee2-46fb-8919-4c52e09aac4f.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=skh-vip"
-  },
-  {
-   "id": "asi-museum",
-   "name": "Anant: A Rare 18th Century Mahabharata Scroll",
-   "category": "Museum",
-   "lat": 28.610758,
-   "lng": 77.24439,
-   "description": "Anant: A Rare 18th Century Mahabharata Scroll",
-   "detail": "About the Project\n\n Presented for the first time at IAADB 2026, this extraordinary 72-metre eighteenth-century Mahabharata scroll, dated 1791, comprises 68 narrative miniatures. A rare synthesis of Sanskrit scholarship, calligraphy, painting and manuscript-making, it transforms the epic into a continuous visual journey, connecting contemporary audiences with India’s enduring literary and devotional traditions.\n\n About the Institution\n\n Established in 1993 as an art gallery, DAG has evolved into India’s leading art company, with a comprehensive collection spanning three centuries of Indian art, from the eighteenth century onwards.",
-   "artist": "Farrukhabad Or Murshidabad Artist With Kashmiri Scribes (Miniature Painting)",
-   "organisation": "DAG",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/92ced3d1-1c4b-45e7-a265-de403e77e964.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=asi-museum"
-  },
-  {
-   "id": "excavation",
-   "name": "The Mirror Men",
-   "category": "Site",
-   "lat": 28.611215,
-   "lng": 77.243458,
-   "description": "The Mirror Men",
-   "detail": "About the Project\n\nRooted in the Upanishadic Mahavakya ‘Tat Tvam Asi’ – ‘You Are That’, The Mirror Within affirms the oneness of the individual self (Atman) and universal consciousness. A monumental human figure gazes towards the infinite sky, embodying humanity’s eternal quest for truth, self-realisation and spiritual awakening. Crafted in mirror-finish stainless steel with bronze accents, the sculpture reflects its surroundings. Its open chest is not an absence but a gateway to inner consciousness, letting sky, light and landscape become part of the human form.",
-   "artist": "Naresh Kumawat, Curated by Birad Rajaram Yajnik",
-   "organisation": "Matu Ram Art Centre",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/9b6d5db5-36dc-4582-b428-c330cf0f377a.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=excavation"
-  },
-  {
-   "id": "jsw",
-   "name": "Panchamahabhuta",
-   "category": "Partner",
-   "lat": 28.611378,
-   "lng": 77.243315,
-   "description": "Panchamahabhuta",
-   "detail": "About the Project\n\n The ancient Indian philosophical concept of Panchamahabhuta—the five elements or building blocks of all physical reality in the universe—is inherently intertwined with the concept of Tat Tvam Asi, the theme of India Biennale 2026–2027.\n\n The two concepts are extensions of the same idea expounded by ancient Hindu seers: the deep interconnectedness of human beings with the natural world and the ultimate, intangible reality of existence.",
-   "artist": "Anupam Sud, Hem Raj, Dheeraj Yadav, Ravi Chaurasiya, Hemant Rao, Harshwardhan Devtale, Curated by Archana Khare Ghose",
-   "organisation": "Dhoomimal Gallery",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/c92f7dfa-9f85-4fb7-9bda-12316d2e815f.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=jsw"
-  },
-  {
-   "id": "hospitality-jsw",
-   "name": "J J SCHOOL OF ART",
-   "category": "Hospitality",
-   "lat": 28.611797,
-   "lng": 77.242899,
-   "description": "J J SCHOOL OF ART"
-  },
-  {
-   "id": "hungary",
-   "name": "ODISHA STATE",
-   "category": "Embassy",
-   "lat": 28.612128,
-   "lng": 77.242443,
-   "description": "ODISHA STATE"
-  },
-  {
-   "id": "storage",
-   "name": "Sculptures from Satish Gujral",
-   "category": "Site",
-   "lat": 28.612075,
-   "lng": 77.242169,
-   "description": "Sculptures from Satish Gujral",
-   "detail": "About the Project\n\n The Sacred Water: Chhath Puja and Pind Daan explores Bihar’s living ritual traditions through two sacred practices—Chhath Puja and Pind Daan at Gaya. Tracing the journey from tangible to intangible heritage, it brings together archaeology, material culture, oral traditions, immersive displays, and digital storytelling to reveal continuity, community participation, and intergenerational transmission.\n\n About the Institution\n\n Established in 2001 by renowned fashion designers Rohit Gandhi and Rahul Khanna, Palette Art Gallery has played a pioneering role in shaping the discourse of contemporary Indian art. Since its inception, the gallery has remained committed to identifying, nurturing and providing sustained visibility to emerging artistic voices.",
-   "artist": "Rajesh Ram",
-   "organisation": "Palette art Gallery",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/ae9ea4e6-4277-4970-8eb0-a98401360dec.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=storage"
-  },
-  {
-   "id": "nmacc",
-   "name": "UAE",
-   "category": "Gallery",
-   "lat": 28.611931,
-   "lng": 77.241933,
-   "description": "UAE"
-  },
-  {
-   "id": "pav-states",
-   "name": "AMAR RAMESH PHOTOGRAPHY",
-   "category": "Pavilion",
-   "lat": 28.611865,
-   "lng": 77.241874,
-   "description": "AMAR RAMESH PHOTOGRAPHY"
-  },
-  {
-   "id": "student-entry-gate",
-   "name": "Her Well Speaks by Chila Kumari Burman",
-   "category": "Entry",
-   "lat": 28.61186,
-   "lng": 77.241708,
-   "description": "Her Well Speaks by Chila Kumari Burman",
-   "detail": "About the Project \n Chila Kumari Singh Burman's Her Well Speaks / उणी बावड़ी बोलै, first shown at Jodhpur's Toorji ka Jhalra stepwell, returns in a refreshed form at Talaqui Darwaza, Purana Qila. Made with neon artisan Abid Shah, it is joined by new works created for IAADB 2026.\n Supported by British Council India & Nagar Nigam Jodhpur.\n About the Institution \n Founded in 2022 by philanthropist Sana Rezwan, the Public Arts Trust of India (PATI) is a Jodhpur-based non-profit dedicated to democratising arts and culture.",
-   "artist": "Chila Kumari Burman, Curated by Public Arts Trust of India",
-   "organisation": "Public Arts Trust of India",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/bd4e7490-167a-458c-8fa7-d2241045f0de.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=student-entry-gate"
-  },
-  {
-   "id": "knma-moc",
-   "name": "STUDENTS BIENNALE (ARDEE FOUNDATION)",
-   "category": "Gallery",
-   "lat": 28.612049,
-   "lng": 77.24093,
-   "description": "STUDENTS BIENNALE (ARDEE FOUNDATION)",
-   "detail": "About the Institution\n\n Established in 1997 by the late Shri Ashok Varma, Ardee Foundation is now led by Shefali Varma, who also serves as an Advisor on the Board of the Kochi Biennale Foundation.\n\n Under the leadership of Ms. Shefali Varma, Chairperson of the Ardee Group, the Ardee Foundation works as a living bridge between art and education, championing student creativity and cultural engagements. Through The Ardee Schools, the Foundation has developed a progressive model of art in education that encourages critical inquiry and meaningful cultural engagement.\n\n By fostering this vital bridge between art and education, Ardee Foundation continues to enrich communities and empower future generations, ensuring that learning and culture remain integral to the social and creative fabric of our legacy.\n\n Address\n\n The Ardee Foundation, Gopal Das Bhavan, 28 Barakhamba Road, New Delhi",
-   "artist": "Students, Curated by Rahul Kumar",
-   "organisation": "Ardee Foundation",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/c9b03c2a-8175-4f9d-a8b1-c0e70f15ea25.jpeg",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=knma-moc"
-  },
-  {
-   "id": "knma",
-   "name": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026",
-   "category": "Gallery",
-   "lat": 28.611084,
-   "lng": 77.241578,
-   "description": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026",
-   "detail": "About the Project\n\nThe Continuing Threadline brings together exemplary embroideries from across the Asia Pacific, revealing stitch as memory, inheritance and testimony—connecting communities, histories and imaginations through one of humanity's oldest creative languages.\nThe Continuing Threadline is a landmark exhibition with associated programmes, screenings and workshops celebrating the embroidered heritage of the Asia Pacific. Bringing together masterworks, contemporary interventions and makers' stories, it invites audiences to discover embroidery as living culture—holding memory, identity, resilience and innovation together through the enduring language of thread.\n\n About the Institution\n\nSui Dhaga 26 is being anchored by Ahad Anhad, a forum for creative instigations and cultural dialogues.",
-   "artist": "Nivedita Mishra, Curated by Sujata Prasad, Lead Curator, Oroon Das Co-Curator",
-   "organisation": "Ahad Anhad",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/57a71278-2a7b-43f4-8cc3-0eff3e9318a3.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=knma"
-  },
-  {
-   "id": "knma-premjish",
-   "name": "When These Walls Talk",
-   "category": "Gallery",
-   "lat": 28.61098,
-   "lng": 77.241528,
-   "description": "When These Walls Talk",
-   "detail": "About the Project\n\n WHEN THESE WALLS TALK is Gurinder Chadha’s moving video\ninstallation about Partition, Women & Resistance. Chadha’s piece\nhonours mothers and grandmothers who resisted and survived, nurturing\nus in all corners of the worlds so that we could tell their stories and\nensure our history is remembered for new generations.\n\n Renowned British Indian film maker Gurinder Chadha is honoured to be taking\npart in the India Biennale with a video Installation called ‘When These Walls\nTalk’, a short piece on Partition.\n\n “Purana Quila has so much history for me, I had recreated it for my film\nViceroy’s House and it is alive though the voices of some of the women speaking\nin my film about their experiences of Partiton.",
-   "artist": "GURINDER CHADHA (Director), SARAH H. SINGH (Artist)",
-   "organisation": "Gurinder Chadha, SARAH H. SINGH",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/182a3b7f-4e09-4eda-ac82-9cc8ba76271e.jpg",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=knma-premjish"
-  },
-  {
-   "id": "sui-dhaga-ahad-anhad",
-   "name": "Unsettled Matter/s by Roobina Karode and Premjish Achari",
-   "category": "Event",
-   "lat": 28.610295,
-   "lng": 77.241558,
-   "description": "Unsettled Matter/s by Roobina Karode and Premjish Achari",
-   "detail": "About the Project\n Unsettled Matter/s \n This exhibition presents a landscape of incompletion. Here, the world has not settled into permanence. The Earth continues to move beneath the stability of its surfaces. Matter never settles into final form. Historical churns never arrive at fixed meaning. The title withdraws from certainties towards possibilities.\n The materials have journeyed through mines, quarries, forests, kilns, foundries, workshops, markets, power systems and human hands. Bronze carries the memory of a melted form; ceramic is held together through the fusion of earth and fire; brick condenses soil, heat and construction.\n The artworks result from tension between artistic intention and material resistance. Clay sags and cracks, wood splits, stone resists, surfaces oxidise, projections alter and blur.",
-   "artist": "Amar Nath Sehgal, Bharti Kher, Cyrus Penuganti, Debashish Mukherjee, G.R. Iranna, George K, Gigi Scaria, Himmat Shah, L.N. Tallur, Latika Katt, M Pravat, Manjunath Kamath, Murari Jha, N. S. Harsha, Nagji Patel, Parbhakar Pachpute, Rahul Kumar, Rathin Burman, Shambhavi Singh, Subodh Gupta, Sukhjeet Singh Kukal, Vineet Kacker, Vipul Kumar, Curated by Premjish Achari, Roobina Karode (Curatorial Advisor)",
-   "organisation": "Kiran Nadar Museum of Art",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/80ccd5c0-cc2b-45ad-b5f1-a4bf2fb501fa.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=sui-dhaga-ahad-anhad"
-  },
-  {
-   "id": "odissa",
-   "name": "Wheels",
-   "category": "Site",
-   "lat": 28.611334,
-   "lng": 77.242206,
-   "description": "Wheels",
-   "detail": "About the Project\n\nWHEELS is a cross-cultural art exchange and residency initiated by All India Permit and Galerie de Schans, supported by the Embassy of the Kingdom of the Netherlands.\n\nBringing together artists and practitioners from India and the Netherlands, the programme creates space for equal creative partnerships, the exchange of methods and the development of new work.\n\nTaking place in Amballur, Kerala, and Majuli, Assam, the residency explores the intersection of Indian truck painting, traditional Assamese mask-making and contemporary artistic practices.\n\nThe exhibition at The India Biennale ’26 presents selected collaborative artworks alongside documentary films capturing the creative process, cultural exchange and stories behind the works.",
-   "artist": "Mats Mingus — Contemporary Artist, Netherlands, Leyla de Muynck — Performance Artist, Netherlands, Sasi Kumar — Lorry Painter, India, Shri Hem Chandra Goswami — Master Mask-maker, India, Curated by Farid Bawa — Co-founder / Curator, All India Permit, Bonne Reijn — Co-founder / Curator, Galerie de Schans",
-   "organisation": "Netherlands Embassy",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "/assets/images/venues/no_image.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=odissa"
-  },
-  {
-   "id": "british-council",
-   "name": "Chaturdhara: Bhagvad Gita, A Living Text",
-   "category": "Institution",
-   "lat": 28.611288,
-   "lng": 77.242239,
-   "description": "Chaturdhara: Bhagvad Gita, A Living Text",
-   "detail": "About the Project\n\n The proposed exhibition interprets the first four chapters of the Bhagavad Gita not merely as sacred discourse, but as an evolving psychological, social, and cosmological journey deeply relevant to the contemporary world.",
-   "artist": "Curated by Subhra Mazumdar",
-   "organisation": "ARUSHI ARTS",
-   "timings": "09:00–22:00",
-   "dates": "2026-11-15 to 2027-02-15",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/2f97f274-6074-42fb-a998-73ee5bce6e42.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=british-council"
-  },
-  {
-   "id": "three-measures",
-   "name": "GALLERIE NVYA",
-   "category": "Event",
-   "lat": 28.611248,
-   "lng": 77.242265,
-   "description": "GALLERIE NVYA"
-  },
-  {
-   "id": "arushi-arts-kingdom-netherlands",
-   "name": "A Shared Sky Pavilion holds 'The Chairs Between Us'",
-   "category": "Gallery",
-   "lat": 28.611117,
-   "lng": 77.241955,
-   "description": "A Shared Sky Pavilion holds 'The Chairs Between Us'",
-   "detail": "About the Project\n\nCurated by Misha Bains, Fair Director, and presented by India Design ID\nat the India Art, Architecture & Design Biennale 2026, The Chairs\nBetween Us considers the chair as a meeting point: between the body\nand its surroundings, the maker and the material, an inherited form and a\nnew way of living. Bringing together chairs by designers from India and\nbeyond, the exhibition explores how ideas of sitting are shaped by place,\ncarried across cultures, and continually remade.\nThe exhibition unfolds through four interwoven conversations. Ways of\nSitting considers posture, custom and the social meanings of a seat.\nPlace in the Making looks at how materials, craft knowledge and regional\nconditions shape a chair. Forms in Exchange traces the movement of\nideas across geographies and generations, attending to both influence\nand authorship.",
-   "artist": "Curated by Misha Bains",
-   "organisation": "India Design ID",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "/assets/images/venues/no_image.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=arushi-arts-kingdom-netherlands"
-  },
-  {
-   "id": "uae-stir",
-   "name": "Rannjogini",
-   "category": "Site",
-   "lat": 28.610997,
-   "lng": 77.242668,
-   "description": "Rannjogini",
-   "detail": "About the Project\n\n Raan is the Gujarati word for wilderness, and Jogni is a wild female ascetic. Together, they name a forest spirit.\n\n This is the first in the Yakshi series of sculptures, imagined as forest spirits. Non-human presences demanding an audience, they are neither sacred nor divine but a proposition for a desired future. The forest spirit is an idea, a philosophy, an existing way of life. It is not about whether she is real or not, or whether you believe in her or not. Instead, she represents a liminal space to convene, a common, a possible future where human and non-human are no longer a collection of separate parts existing in isolation and arranged in hierarchies of importance, but a network of interdependence.\n\n She is neither a deity nor a guardian, nor an object, but a diminishing pulse. One that has always existed, that no one authored and no one governs.",
-   "artist": "Vyom, Curated by Zydus Foundation",
-   "organisation": "Zydus Foundation",
-   "timings": "09:00–22:00",
-   "dates": "2026-11-15 to 2027-01-15",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/f2922054-88a5-4f04-81bb-b1483bd213ee.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=uae-stir"
-  },
-  {
-   "id": "amar-rajesh-photography",
-   "name": "Kingdom of Earth",
-   "category": "Gallery",
-   "lat": 28.61029,
-   "lng": 77.242244,
-   "description": "Kingdom of Earth",
-   "detail": "About the Project\n\n For the India Biennale 2026, NMACC presents Subodh Gupta’s Kingdom of Earth (2016–26) at Purana Qila. Featuring ruined monumental columns inhabited by sculpted animals, the work reflects on civilisation’s pursuit of permanence and the inevitability of change, bringing architecture, nature, and time into dialogue.\n\n About the Institution\n\n The Nita Mukesh Ambani Cultural Centre (NMACC) is a first-of-its-kind, multi-disciplinary arts destination in the heart of Mumbai, India. Since opening in March 2023, it has brought acclaimed international Broadway and West End productions to Indian audiences, alongside significant Indian productions.\n\n Founded by Mrs Nita Ambani, the Centre reflects her vision of bringing the best of the world to India and the best of India to the world.",
-   "artist": "Nita Mukesh Ambani Cultural Centre / Subodh Gupta, Curated by Dr. Amin Jaffer",
-   "organisation": "Nita Mukesh Ambani Cultural Centre",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/bbd4cc31-8cf4-409a-aded-6f44ac140b36.png",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=amar-rajesh-photography"
-  },
-  {
-   "id": "repatriation-iih-x-asi",
-   "name": "Shadows of the Arches",
-   "category": "Pavilion",
-   "lat": 28.610084,
-   "lng": 77.242544,
-   "description": "Shadows of the Arches",
-   "detail": "About the Project\n\n The ‘Shadows of the Arches’ pavilion, set within the lawns of Purana Qila, with its repeating rhythmic arches, pays homage to the existing geometries present at the archaeological site. The pavilion is not a monument but augments the monumentality of the existing historic structures through form and materiality, while drawing from the lineage of Mughal pavilions.\n\n About the Institution\n\n AUR is an international architecture practice between New Delhi and New York focused on cultural significance and social relevance. AUR's projects include cultural, institutional, residential, and social projects in India, Nepal, China, and the USA.",
-   "artist": "Curated by Sayantan Maitra",
-   "organisation": "AUR",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/7eaade7b-73e9-43b9-8fae-633a357e71cc.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=repatriation-iih-x-asi"
-  },
-  {
-   "id": "the-mirror-within-naresh-kumavat",
-   "name": "STIR (MOAT)",
-   "category": "Pavilion",
-   "lat": 28.608848,
-   "lng": 77.240492,
-   "description": "STIR (MOAT)",
-   "detail": "About the Project\n\nADFF:STIR is a cross-cultural festival that reorients\nhow architecture and design are understood by\nplacing them in dialogue with cinema, culture and\npublic discourse. In addition to exclusive\narchitecture and design film screenings, the festival\nfeatures a Pavilion City comprising seven transient\npavilions, two architect-designed auditoriums, an\nexhibition featuring installations by nine architecture\nschools, a light installation and an expanded public\nprogramme.\n\n About the Institution\n\nSTIR is a global media house and curatorial agency\nfor architecture, design and art, founded by Amit\nGupta and based in New Delhi.",
-   "artist": "Rohan Chavan, Sandeep Bogadhi, Sumayya Vally, Studio Lotus | Ren Basera, Xu Tiantian, Pooja Khairnar, Nuru Karim, Kulapat Yantrasast, Ananya Singhal, Sourabh Gupta, Vendel & de Wolf (Paul Vendel and Sandra de  Wolf), Jindal School of Design and Architecture, AVANI Institute of Design, The Design Village, Smt. K.L. Tiwari College of Architecture, RV College of Architecture, School of Planning and Architecture, DIT University, Centre for Architecture, Mahindra University, Anant National University, Curated by Amit Gupta, Samta Nadeem, Wribhu Borphukan, Aric Chen, Rahul Mehrotra, Prof. Anne Feenstra,",
-   "organisation": "STIR (STIRworld.com)",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/5dbbd48c-5c3e-4414-b646-9b8d90757369.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=the-mirror-within-naresh-kumavat"
-  },
-  {
-   "id": "godrej-pavilion-pq",
-   "name": "Godrej Pavilion",
-   "category": "Pavilion",
-   "lat": 28.6108225,
-   "lng": 77.2417731,
-   "detail": "About the Project\n\n The ‘Shadows of the Arches’ pavilion, set within the lawns of Purana Qila, with its repeating rhythmic arches, pays homage to the existing geometries present at the archaeological site. The pavilion is not a monument but augments the monumentality of the existing historic structures through form and materiality, while drawing from the lineage of Mughal pavilions.\n\n About the Institution\n\n AUR is an international architecture practice between New Delhi and New York focused on cultural significance and social relevance. AUR's projects include cultural, institutional, residential, and social projects in India, Nepal, China, and the USA.",
-   "artist": "Curated by Sayantan Maitra",
-   "organisation": "AUR",
-   "timings": "09:00–22:00",
-   "dates": "2026-12-04 to 2027-03-21",
-   "imageURL": "https://indiabiennale.culture.gov.in/booking-media/media-assets/catalog/items/7eaade7b-73e9-43b9-8fae-633a357e71cc.webp",
-   "officialURL": "https://indiabiennale.culture.gov.in/venues/purana-qila/map?to=godrej-pavilion-pq"
-  }
- ]
+  "places": [
+    {
+      "id": "swiss-embassy",
+      "name": "Bara Darwaza",
+      "category": "Embassy",
+      "lat": 28.608819,
+      "lng": 77.242203,
+      "description": "Bara Darwaza"
+    },
+    {
+      "id": "audi",
+      "name": "Panchtattva Pavilion by Seetu Kohli Home",
+      "category": "Partner",
+      "lat": 28.608885,
+      "lng": 77.24302,
+      "description": "Panchtattva Pavilion by Seetu Kohli Home"
+    },
+    {
+      "id": "event-sher-mandal",
+      "name": "The Infinite Circle",
+      "category": "Event",
+      "lat": 28.608081,
+      "lng": 77.243049,
+      "description": "Event at Sher Mandal."
+    },
+    {
+      "id": "rmz",
+      "name": "Three Measures of the World",
+      "category": "Partner",
+      "lat": 28.60794,
+      "lng": 77.243191,
+      "description": "Three Measures of the World"
+    },
+    {
+      "id": "pav",
+      "name": "Jhulā: St+art Foundation",
+      "category": "Pavilion",
+      "lat": 28.607344,
+      "lng": 77.244192,
+      "description": "Jhulā: St+art Foundation"
+    },
+    {
+      "id": "north-east",
+      "name": "Echoes of the Soil: Return of the Heritage, 2026",
+      "category": "Site",
+      "lat": 28.607182,
+      "lng": 77.243891,
+      "description": "Echoes of the Soil: Return of the Heritage, 2026"
+    },
+    {
+      "id": "event-behind-tricolour",
+      "name": "(AKS) A series of art installations by Vibhor Sogani",
+      "category": "Event",
+      "lat": 28.606773,
+      "lng": 77.244743,
+      "description": "(AKS) A series of art installations by Vibhor Sogani"
+    },
+    {
+      "id": "serendipity",
+      "name": "BuSHOW - The Many Faces of Hungary",
+      "category": "Event",
+      "lat": 28.607023,
+      "lng": 77.245135,
+      "description": "BuSHOW - The Many Faces of Hungary"
+    },
+    {
+      "id": "dag",
+      "name": "Through Me Runs the Ancient Water",
+      "category": "Gallery",
+      "lat": 28.607175,
+      "lng": 77.245399,
+      "description": "Through Me Runs the Ancient Water"
+    },
+    {
+      "id": "hospitality",
+      "name": "METAPRISIM",
+      "category": "Hospitality",
+      "lat": 28.60731,
+      "lng": 77.245554,
+      "description": "METAPRISIM"
+    },
+    {
+      "id": "amenities",
+      "name": "Turning Point",
+      "category": "Amenities",
+      "lat": 28.607258,
+      "lng": 77.245761,
+      "description": "Turning Point"
+    },
+    {
+      "id": "pav-payal-seema",
+      "name": "A Living Light: Contemporary Indian Craftsmanship",
+      "category": "Pavilion",
+      "lat": 28.608298,
+      "lng": 77.24401,
+      "description": "A Living Light: Contemporary Indian Craftsmanship"
+    },
+    {
+      "id": "dhoomil",
+      "name": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH",
+      "category": "Gallery",
+      "lat": 28.609084,
+      "lng": 77.243438,
+      "description": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH"
+    },
+    {
+      "id": "student-entry",
+      "name": "36 Positions by Navid Tschopp",
+      "category": "Entry",
+      "lat": 28.609276,
+      "lng": 77.244063,
+      "description": "36 Positions by Navid Tschopp"
+    },
+    {
+      "id": "student-ardee",
+      "name": "Between Stone and Soil",
+      "category": "Entry",
+      "lat": 28.609288,
+      "lng": 77.246017,
+      "description": "Between Stone and Soil"
+    },
+    {
+      "id": "pati",
+      "name": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)",
+      "category": "Site",
+      "lat": 28.609318,
+      "lng": 77.24544,
+      "description": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)"
+    },
+    {
+      "id": "skh-vip",
+      "name": "The Charpai Project and Hakchang—Polang",
+      "category": "Site",
+      "lat": 28.609595,
+      "lng": 77.244374,
+      "description": "The Charpai Project and Hakchang—Polang"
+    },
+    {
+      "id": "asi-museum",
+      "name": "Anant: A Rare 18th Century Mahabharata Scroll",
+      "category": "Museum",
+      "lat": 28.610758,
+      "lng": 77.24439,
+      "description": "Anant: A Rare 18th Century Mahabharata Scroll"
+    },
+    {
+      "id": "excavation",
+      "name": "The Mirror Men",
+      "category": "Site",
+      "lat": 28.611215,
+      "lng": 77.243458,
+      "description": "The Mirror Men"
+    },
+    {
+      "id": "jsw",
+      "name": "Panchamahabhuta",
+      "category": "Partner",
+      "lat": 28.611378,
+      "lng": 77.243315,
+      "description": "Panchamahabhuta"
+    },
+    {
+      "id": "hospitality-jsw",
+      "name": "J J SCHOOL OF ART",
+      "category": "Hospitality",
+      "lat": 28.611797,
+      "lng": 77.242899,
+      "description": "J J SCHOOL OF ART"
+    },
+    {
+      "id": "hungary",
+      "name": "ODISHA STATE",
+      "category": "Embassy",
+      "lat": 28.612128,
+      "lng": 77.242443,
+      "description": "ODISHA STATE"
+    },
+    {
+      "id": "storage",
+      "name": "Sculptures from Satish Gujral",
+      "category": "Site",
+      "lat": 28.612075,
+      "lng": 77.242169,
+      "description": "Sculptures from Satish Gujral"
+    },
+    {
+      "id": "nmacc",
+      "name": "UAE",
+      "category": "Gallery",
+      "lat": 28.611931,
+      "lng": 77.241933,
+      "description": "UAE"
+    },
+    {
+      "id": "pav-states",
+      "name": "AMAR RAMESH PHOTOGRAPHY",
+      "category": "Pavilion",
+      "lat": 28.611865,
+      "lng": 77.241874,
+      "description": "AMAR RAMESH PHOTOGRAPHY"
+    },
+    {
+      "id": "student-entry-gate",
+      "name": "Her Well Speaks by Chila Kumari Burman",
+      "category": "Entry",
+      "lat": 28.61186,
+      "lng": 77.241708,
+      "description": "Her Well Speaks by Chila Kumari Burman"
+    },
+    {
+      "id": "knma-moc",
+      "name": "STUDENTS BIENNALE (ARDEE FOUNDATION)",
+      "category": "Gallery",
+      "lat": 28.612049,
+      "lng": 77.24093,
+      "description": "STUDENTS BIENNALE (ARDEE FOUNDATION)"
+    },
+    {
+      "id": "knma",
+      "name": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026",
+      "category": "Gallery",
+      "lat": 28.611084,
+      "lng": 77.241578,
+      "description": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026"
+    },
+    {
+      "id": "knma-premjish",
+      "name": "When These Walls Talk",
+      "category": "Gallery",
+      "lat": 28.61098,
+      "lng": 77.241528,
+      "description": "When These Walls Talk"
+    },
+    {
+      "id": "sui-dhaga-ahad-anhad",
+      "name": "Unsettled Matter/s by Roobina Karode and Premjish Achari",
+      "category": "Event",
+      "lat": 28.610295,
+      "lng": 77.241558,
+      "description": "Unsettled Matter/s by Roobina Karode and Premjish Achari"
+    },
+    {
+      "id": "odissa",
+      "name": "Wheels",
+      "category": "Site",
+      "lat": 28.611334,
+      "lng": 77.242206,
+      "description": "Wheels"
+    },
+    {
+      "id": "british-council",
+      "name": "Chaturdhara: Bhagvad Gita, A Living Text",
+      "category": "Institution",
+      "lat": 28.611288,
+      "lng": 77.242239,
+      "description": "Chaturdhara: Bhagvad Gita, A Living Text"
+    },
+    {
+      "id": "three-measures",
+      "name": "GALLERIE NVYA",
+      "category": "Event",
+      "lat": 28.611248,
+      "lng": 77.242265,
+      "description": "GALLERIE NVYA"
+    },
+    {
+      "id": "arushi-arts-kingdom-netherlands",
+      "name": "A Shared Sky Pavilion holds 'The Chairs Between Us'",
+      "category": "Gallery",
+      "lat": 28.611117,
+      "lng": 77.241955,
+      "description": "A Shared Sky Pavilion holds 'The Chairs Between Us'"
+    },
+    {
+      "id": "uae-stir",
+      "name": "Rannjogini",
+      "category": "Site",
+      "lat": 28.610997,
+      "lng": 77.242668,
+      "description": "Rannjogini"
+    },
+    {
+      "id": "amar-rajesh-photography",
+      "name": "Kingdom of Earth",
+      "category": "Gallery",
+      "lat": 28.61029,
+      "lng": 77.242244,
+      "description": "Kingdom of Earth"
+    },
+    {
+      "id": "repatriation-iih-x-asi",
+      "name": "Shadows of the Arches",
+      "category": "Pavilion",
+      "lat": 28.610084,
+      "lng": 77.242544,
+      "description": "Shadows of the Arches"
+    },
+    {
+      "id": "the-mirror-within-naresh-kumavat",
+      "name": "STIR (MOAT)",
+      "category": "Pavilion",
+      "lat": 28.608848,
+      "lng": 77.240492,
+      "description": "STIR (MOAT)"
+    },
+    {
+      "id": "godrej-pavilion-pq",
+      "name": "Godrej Pavilion",
+      "category": "Pavilion",
+      "lat": 28.6108225,
+      "lng": 77.2417731,
+      "description": ""
+    }
+  ]
 }

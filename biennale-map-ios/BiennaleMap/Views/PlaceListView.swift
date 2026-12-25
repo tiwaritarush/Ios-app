@@ -1,6 +1,5 @@
 import CoreLocation
 import SwiftUI
-import UserNotifications
 
 /// Every place matching the current search and filter, nearest first.
 struct PlaceListView: View {
@@ -96,5 +95,3 @@ struct PlaceListView: View {
         .accessibilityLabel("\(place.name), \(place.category), \(GeoMath.formattedDistance(meters: distance)) away")
     }
 }
-
-
