@@ -125,7 +125,7 @@ enum DemoSeed {
         let tomorrowMorning = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: tomorrow) ?? tomorrow
 
         let graphProblems = TodoItem(
-            title: "Finish graph problems set #dsa",
+            title: "Finish graph problems",
             notes: "BFS, DFS, topological sort",
             dueDate: todayEvening,
             priority: .high,
@@ -139,14 +139,6 @@ enum DemoSeed {
             TodoStep(title: "Topological sort"),
             TodoStep(title: "Write up notes")
         ]
-        let darnitReview = TodoItem(
-            title: "Review Darnit PR comments",
-            notes: "Cache invalidation thread",
-            dueDate: tomorrowMorning,
-            priority: .normal,
-            category: .work
-        )
-        darnitReview.isStarred = true
         let walk = TodoItem(
             title: "30 minute walk",
             priority: .normal,
@@ -162,13 +154,7 @@ enum DemoSeed {
             priority: .normal,
             category: .personal
         )
-        let readPaper = TodoItem(
-            title: "Read the tarpit paper again",
-            notes: "Note what still holds up",
-            priority: .normal,
-            category: .study
-        )
-        for todo in [graphProblems, darnitReview, walk, trainTickets, readPaper] {
+        for todo in [graphProblems, walk, trainTickets] {
             modelContext.insert(todo)
         }
 

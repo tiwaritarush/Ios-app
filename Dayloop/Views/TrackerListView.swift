@@ -1,10 +1,10 @@
 import SwiftData
 import SwiftUI
 
+/// Streak at the top, then clean plan rows. Nothing else.
 struct TrackerListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \TrackerPlan.createdAt, order: .reverse) private var plans: [TrackerPlan]
-    @Query private var allDays: [TrackerDay]
 
     var addRequest: Int = 0
 
@@ -15,28 +15,19 @@ struct TrackerListView: View {
         plans.map(\.currentStreak).max() ?? 0
     }
 
-    private var completedDates: [Date] {
-        allDays.filter(\.isCompleted).map(\.date)
-    }
-
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
+            ZStack {
                 DayloopBackground()
 
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        streakHeader
-                            .padding(.bottom, 8)
+                        header
+                            .padding(.bottom, 28)
 
                         if plans.isEmpty {
                             emptyState
-                                .padding(.top, 16)
                         } else {
-                            DayloopSectionHeader(title: "Your trackers", count: plans.count)
-                                .padding(.top, 18)
-                                .padding(.bottom, 4)
-
                             ForEach(plans) { plan in
                                 NavigationLink {
                                     TrackerDetailView(plan: plan)
@@ -48,12 +39,12 @@ struct TrackerListView: View {
                                     Button {
                                         editingPlan = plan
                                     } label: {
-                                        Label("Edit tracker", systemImage: "pencil")
+                                        Label("Edit", systemImage: "pencil")
                                     }
                                     Button(role: .destructive) {
                                         delete(plan)
                                     } label: {
-                                        Label("Delete tracker", systemImage: "trash")
+                                        Label("Delete", systemImage: "trash")
                                     }
                                 }
 
@@ -61,21 +52,19 @@ struct TrackerListView: View {
                                     Rectangle()
                                         .fill(Color.hairline)
                                         .frame(height: 1)
-                                        .padding(.leading, 60)
                                 }
                             }
                         }
 
-                        Color.clear.frame(height: 104)
+                        Color.clear.frame(height: 110)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 12)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 20)
                 }
                 .scrollIndicators(.hidden)
-
             }
-            .navigationTitle("Tracker")
             .navigationBarTitleDisplayMode(.inline)
+            .tint(Color.ember)
             .onChange(of: addRequest) { _, _ in
                 isAddingPlan = true
             }
@@ -84,7 +73,6 @@ struct TrackerListView: View {
                     await StreakCare.applyAutoFreezeIfNeeded(to: plan)
                 }
             }
-            .tint(Color.ember)
             .sheet(isPresented: $isAddingPlan) {
                 TrackerEditorView(plan: nil)
             }
@@ -94,174 +82,90 @@ struct TrackerListView: View {
         }
     }
 
-    // MARK: Header
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Tracker")
+                .font(.serif(.largeTitle))
+                .foregroundStyle(Color.ink)
 
-    private var streakHeader: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Current streak")
-                .font(.caption.weight(.semibold))
-                .tracking(0.8)
-                .textCase(.uppercase)
-                .foregroundStyle(Color.inkSecondary)
-
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "flame.fill")
-                    .font(.title.weight(.semibold))
-                    .foregroundStyle(bestCurrentStreak > 0 ? Color.ember : Color.inkSecondary)
-                Text("\(bestCurrentStreak)")
-                    .font(.serif(.largeTitle))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.ink)
-                    .contentTransition(.numericText())
-                Text(bestCurrentStreak == 1 ? "day" : "days")
-                    .font(.serif(.title3, weight: .regular))
-                    .foregroundStyle(Color.inkSecondary)
-            }
-
-            Text(streakSubtitle)
-                .font(.body)
-                .foregroundStyle(Color.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            if let plan = plans.max(by: { $0.currentStreak < $1.currentStreak }),
-               !plans.isEmpty {
-                Text("Best \(plan.bestStreak) · \(plan.totalCheckIns) check-ins · \(plan.freezesAvailable) freezes left")
-                    .font(.caption.weight(.medium))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.inkSecondary)
-                if let milestone = plan.nextMilestone, milestone - plan.currentStreak <= 3,
-                   plan.currentStreak > 0 {
-                    Text("\(milestone - plan.currentStreak) more to \(milestone) days")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.ember)
+            if !plans.isEmpty {
+                HStack(spacing: 7) {
+                    Image(systemName: "flame.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(bestCurrentStreak > 0 ? Color.ember : Color.inkSecondary)
+                    Text("\(bestCurrentStreak) day streak")
+                        .font(.subheadline)
+                        .monospacedDigit()
+                        .foregroundStyle(Color.inkSecondary)
+                        .contentTransition(.numericText())
                 }
             }
-
-            WeekDots(completedDates: completedDates)
-                .padding(.top, 12)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
-
-    private var streakSubtitle: String {
-        if plans.isEmpty {
-            return "Pick a piece of work, give it a number of days, and check off one day at a time."
-        }
-        if bestCurrentStreak == 0 {
-            return "No streak yet. Check off today and day one is on the page."
-        }
-        return "The loop is alive. One check today keeps it going."
-    }
-
-    // MARK: Plan rows
 
     private func planRow(_ plan: TrackerPlan) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 14) {
-                Image(systemName: plan.iconName)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(plan.colorOption.color)
-                    .frame(width: 46, height: 46)
-                    .background(plan.colorOption.color.opacity(0.12), in: Circle())
-
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 7) {
-                        Text(plan.title)
-                            .font(.serif(.title3))
-                            .foregroundStyle(Color.ink)
-                            .lineLimit(1)
-                        if plan.isComplete {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.subheadline)
-                                .foregroundStyle(Color.doneGreen)
-                                .accessibilityLabel("Completed")
-                        }
-                    }
+                    Text(plan.title)
+                        .font(.serif(.title3))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(1)
                     Text(planStatus(plan))
                         .font(.subheadline)
                         .foregroundStyle(Color.inkSecondary)
-                        .lineLimit(2)
                 }
 
-                Spacer(minLength: 0)
+                Spacer(minLength: 8)
 
                 if let today = plan.todayDay, !plan.isComplete {
                     FillCheckbox(
                         isChecked: today.isCompleted,
                         color: plan.colorOption.color,
-                        size: 32
+                        size: 30
                     ) {
                         toggleToday(plan: plan, day: today)
                     }
                     .accessibilityLabel("Check off today for \(plan.title)")
-                } else {
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.inkSecondary)
+                } else if plan.isComplete {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.doneGreen)
+                        .accessibilityLabel("Completed")
                 }
             }
 
             ProgressBar(progress: plan.progress, color: plan.colorOption.color)
-                .padding(.leading, 60)
-
-            HStack(spacing: 6) {
-                HStack(spacing: 3) {
-                    Image(systemName: "flame.fill")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(plan.currentStreak > 0 ? Color.ember : Color.inkSecondary)
-                    Text("\(plan.currentStreak) day streak")
-                        .font(.caption.weight(.medium))
-                        .monospacedDigit()
-                        .foregroundStyle(Color.inkSecondary)
-                }
-                Text("·")
-                    .font(.caption)
-                    .foregroundStyle(Color.inkSecondary)
-                Text("\(plan.completedCount)/\(plan.totalDays) days")
-                    .font(.caption.weight(.medium))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.inkSecondary)
-                Text("·")
-                    .font(.caption)
-                    .foregroundStyle(Color.inkSecondary)
-                Text("\(plan.percentComplete)%")
-                    .font(.caption.weight(.medium))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.inkSecondary)
-            }
-            .padding(.leading, 60)
         }
-        .padding(.vertical, 16)
+        .padding(.vertical, 18)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(plan.title), \(plan.percentComplete) percent complete, \(plan.currentStreak) day streak")
+        .accessibilityLabel("\(plan.title), \(planStatus(plan))")
     }
 
     private func planStatus(_ plan: TrackerPlan) -> String {
         if plan.isComplete {
-            return "Complete. Best streak \(plan.bestStreak) \(plan.bestStreak == 1 ? "day" : "days")."
+            return "Complete"
         }
         if let today = plan.todayDay {
-            return today.isCompleted
-                ? "Today is done. Day \(today.dayNumber) of \(plan.totalDays)."
-                : "Today is Day \(today.dayNumber) of \(plan.totalDays)."
+            return "Day \(today.dayNumber) of \(plan.totalDays)"
         }
         if plan.startDate > Date() {
             return "Starts \(plan.startDate.formatted(.dateTime.day().month(.abbreviated)))"
         }
         if let next = plan.nextIncompleteDay {
-            return "Next up: Day \(next.dayNumber) of \(plan.totalDays)."
+            return "Day \(next.dayNumber) of \(plan.totalDays)"
         }
-        return "\(plan.completedCount) of \(plan.totalDays) days done."
+        return "\(plan.completedCount) of \(plan.totalDays) days"
     }
-
-    // MARK: Empty state
 
     private var emptyState: some View {
         PaperEmptyState(
             icon: "flame",
             title: "Start a streak",
-            message: "Name the work and pick your days, like DSA for 10 days. Dayloop lays out Day 1 to Day 10, and each day you check off keeps the loop going.",
+            message: "Name the work and pick your days, like DSA for 10 days.",
             buttonTitle: "Create a tracker",
             filledButton: true
         ) {

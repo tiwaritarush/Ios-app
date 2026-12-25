@@ -56,7 +56,7 @@ struct TodoEditorView: View {
                         Label("Important", systemImage: "star.fill")
                     }
                     Toggle(isOn: $inMyDay) {
-                        Label("Add to My Day", systemImage: "sun.max.fill")
+                        Label("Today", systemImage: "sun.max.fill")
                     }
                 }
 
