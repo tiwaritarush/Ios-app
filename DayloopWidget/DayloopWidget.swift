@@ -104,10 +104,12 @@ private extension Color {
 
 // MARK: - 3D flame
 //
-// Layered flame silhouettes: a deep ember outer flame with a soft glow and
-// drop shadow for depth, an orange mid flame offset for dimension, a bright
-// amber inner flame, and a small pale core with a specular highlight. When
-// the streak is zero the flame goes quiet grey, like an unlit wick.
+// Layered, perfectly symmetrical flame silhouettes: a deep ember outer
+// flame with a soft glow and drop shadow for depth, an orange mid flame, a
+// bright amber inner flame, and a small pale core with a centred highlight.
+// Every layer shares the same mirrored teardrop path with two symmetric
+// side flicks, so the flame reads as one proper, balanced flame. When the
+// streak is zero the flame goes quiet grey, like an unlit wick.
 
 struct FlameShape: Shape {
     func path(in rect: CGRect) -> Path {
@@ -117,43 +119,57 @@ struct FlameShape: Shape {
             CGPoint(x: rect.minX + x * w, y: rect.minY + y * h)
         }
         var path = Path()
-        // Tip at top centre, sweeping down the right side with a lick,
-        // round base, and back up the left side.
-        path.move(to: point(0.52, 0.00))
+        // Symmetrical teardrop flame. Every point and control point on the
+        // right is mirrored exactly on the left (x becomes 1 - x), giving a
+        // balanced silhouette: centre tip, two matching side flicks, gentle
+        // notches below them, and a round, even base.
+        path.move(to: point(0.50, 0.00))
+        // Right shoulder sweeping out to the right flick tip.
         path.addCurve(
-            to: point(0.86, 0.52),
-            control1: point(0.58, 0.22),
-            control2: point(0.88, 0.34)
+            to: point(0.76, 0.42),
+            control1: point(0.53, 0.15),
+            control2: point(0.66, 0.23)
         )
+        // Right flick curling back in to the notch.
         path.addCurve(
-            to: point(0.78, 0.78),
-            control1: point(0.84, 0.62),
-            control2: point(0.84, 0.70)
+            to: point(0.72, 0.58),
+            control1: point(0.74, 0.49),
+            control2: point(0.72, 0.53)
+        )
+        // Right belly swelling out, then rounding into the base.
+        path.addCurve(
+            to: point(0.76, 0.82),
+            control1: point(0.79, 0.69),
+            control2: point(0.79, 0.76)
         )
         path.addCurve(
             to: point(0.50, 1.00),
-            control1: point(0.70, 0.92),
+            control1: point(0.68, 0.97),
             control2: point(0.60, 1.00)
         )
+        // Left base, mirrored.
         path.addCurve(
-            to: point(0.20, 0.80),
-            control1: point(0.34, 1.00),
-            control2: point(0.20, 0.92)
+            to: point(0.24, 0.82),
+            control1: point(0.41, 1.00),
+            control2: point(0.32, 0.97)
         )
+        // Left belly, mirrored.
         path.addCurve(
-            to: point(0.24, 0.52),
-            control1: point(0.16, 0.68),
-            control2: point(0.20, 0.60)
+            to: point(0.28, 0.58),
+            control1: point(0.21, 0.76),
+            control2: point(0.21, 0.69)
         )
+        // Left notch out to the left flick tip, mirrored.
         path.addCurve(
-            to: point(0.38, 0.34),
-            control1: point(0.27, 0.45),
-            control2: point(0.33, 0.39)
+            to: point(0.24, 0.42),
+            control1: point(0.28, 0.53),
+            control2: point(0.26, 0.49)
         )
+        // Left shoulder back up to the centre tip, mirrored.
         path.addCurve(
-            to: point(0.52, 0.00),
-            control1: point(0.44, 0.24),
-            control2: point(0.47, 0.10)
+            to: point(0.50, 0.00),
+            control1: point(0.34, 0.23),
+            control2: point(0.47, 0.15)
         )
         path.closeSubpath()
         return path
@@ -211,7 +227,7 @@ struct DayloopFlame: View {
                     y: size * 0.05
                 )
 
-            // Mid flame, nudged left for dimension.
+            // Mid flame, centred on the same axis for symmetry.
             FlameShape()
                 .fill(
                     LinearGradient(
@@ -229,7 +245,7 @@ struct DayloopFlame: View {
                     )
                 )
                 .frame(width: size * 0.54, height: size * 0.72)
-                .offset(x: -size * 0.03, y: size * 0.13)
+                .offset(y: size * 0.13)
 
             // Inner flame.
             FlameShape()
@@ -262,13 +278,13 @@ struct DayloopFlame: View {
                 .offset(y: size * 0.345)
 
             if isLit {
-                // Specular highlight on the upper left of the outer flame.
+                // Centred specular sheen down the flame's axis, keeping the
+                // silhouette balanced while giving it a glossy 3D feel.
                 Ellipse()
-                    .fill(Color.white.opacity(0.35))
-                    .frame(width: size * 0.10, height: size * 0.24)
-                    .rotationEffect(.degrees(18))
-                    .offset(x: -size * 0.17, y: -size * 0.16)
-                    .blur(radius: size * 0.03)
+                    .fill(Color.white.opacity(0.28))
+                    .frame(width: size * 0.09, height: size * 0.30)
+                    .offset(y: -size * 0.14)
+                    .blur(radius: size * 0.035)
             }
         }
         .frame(width: size * 1.1, height: size * 1.12)
@@ -433,8 +449,10 @@ struct DayloopWidgetView: View {
                 ZStack {
                     AccessoryWidgetBackground()
                     VStack(spacing: 0) {
-                        Image(systemName: "flame.fill")
-                            .font(.caption2.weight(.bold))
+                        DayloopFlame(
+                            isLit: entry.snapshot.streakDays > 0,
+                            size: 18
+                        )
                         Text("\(entry.snapshot.streakDays)")
                             .font(.headline.weight(.bold))
                             .monospacedDigit()
@@ -442,8 +460,10 @@ struct DayloopWidgetView: View {
                 }
             case .accessoryRectangular:
                 HStack(spacing: 8) {
-                    Image(systemName: "flame.fill")
-                        .font(.title3.weight(.bold))
+                    DayloopFlame(
+                        isLit: entry.snapshot.streakDays > 0,
+                        size: 30
+                    )
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(entry.snapshot.streakDays) day streak")
                             .font(.headline)

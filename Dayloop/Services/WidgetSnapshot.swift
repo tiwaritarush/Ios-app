@@ -87,7 +87,6 @@ enum YearCountdown {
         calendar: Calendar = .current
     ) -> String {
         let remaining = daysRemainingInYear(on: date, calendar: calendar)
-        let year = calendar.component(.year, from: date)
-        return "\(remaining) days left in \(year)"
+        return remaining == 1 ? "1 day left" : "\(remaining) days left"
     }
 }

@@ -155,6 +155,17 @@ extension StreakEngineTests {
         )
     }
 
+    func testYearCountdownLabelHasNoYear() {
+        XCTAssertEqual(
+            YearCountdown.label(on: date(2026, 12, 25), calendar: calendar),
+            "7 days left"
+        )
+        XCTAssertEqual(
+            YearCountdown.label(on: date(2026, 12, 31), calendar: calendar),
+            "1 day left"
+        )
+    }
+
     func testYearCountdownLeapYear() {
         XCTAssertEqual(
             YearCountdown.daysRemainingInYear(on: date(2028, 1, 1), calendar: calendar),
