@@ -91,11 +91,12 @@ struct RootView: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.title3.weight(.semibold))
+                        .foregroundStyle(.white)
                         .frame(width: 58, height: 58)
                         .contentShape(Circle())
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Color.ember)
+                .buttonStyle(.plain)
+                .glassEffect(.regular.tint(.ember).interactive(), in: .circle)
                 .accessibilityLabel(selectedTab == .todo ? "Add todo" : "Add tracker")
             }
         }
