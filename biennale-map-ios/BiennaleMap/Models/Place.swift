@@ -156,3 +156,110 @@ struct VenueData: Codable {
         ]
     )
 }
+
+/// A practical amenity near the venue (washroom, food, parking, gate...),
+/// from OpenStreetMap; see amenities.json source note. Never invented.
+struct Amenity: Identifiable, Hashable, Codable {
+    let id: String
+    let name: String
+    let type: String
+    let lat: Double
+    let lng: Double
+    let source: String
+    let details: String?
+    var coordinate: CLLocationCoordinate2D { .init(latitude: lat, longitude: lng) }
+    var label: String {
+        switch type {
+        case "washroom": return "Washroom"
+        case "water": return "Drinking water"
+        case "food": return "Food"
+        case "parking": return "Parking"
+        case "medical": return "Medical"
+        case "help": return "Help / tickets"
+        case "atm": return "ATM"
+        case "gate": return "Gate"
+        default: return "Amenity"
+        }
+    }
+    var symbol: String {
+        switch type {
+        case "washroom": return "toilet.fill"
+        case "water": return "drop.fill"
+        case "food": return "fork.knife"
+        case "parking": return "parkingsign"
+        case "medical": return "cross.case.fill"
+        case "help": return "info.circle.fill"
+        case "atm": return "banknote.fill"
+        case "gate": return "door.left.hand.open"
+        default: return "mappin"
+        }
+    }
+}
+struct AmenityData: Codable { let amenities: [Amenity] }
+
+/// One scheduled programme event at Purana Qila.
+struct BiennaleEvent: Identifiable, Hashable, Codable {
+    let id: String
+    let title: String
+    let category: String
+    let date: String
+    let start: String
+    let end: String
+    var description: String? = nil
+    var artist: String? = nil
+    var organisation: String? = nil
+    var imageURL: String? = nil
+    var placeID: String? = nil
+    var placeName: String? = nil
+    var officialURL: String? = nil
+
+    var startDate: Date? { Self.dateTime(date: date, time: start) }
+    var endDate: Date? { Self.dateTime(date: date, time: end) }
+    func isLive(now: Date) -> Bool {
+        guard let s = startDate, let e = endDate else { return false }
+        return now >= s && now < e
+    }
+    func startsSoon(now: Date) -> Bool {
+        guard let s = startDate else { return false }
+        return s > now && s.timeIntervalSince(now) <= 3600
+    }
+    static func dateTime(date: String, time: String) -> Date? {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = TimeZone(identifier: "Asia/Kolkata")
+        f.dateFormat = "yyyy-MM-dd HH:mm"
+        return f.date(from: "\(date) \(time)")
+    }
+    static func dayString(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = TimeZone(identifier: "Asia/Kolkata")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+}
+struct EventData: Codable { let events: [BiennaleEvent] }
+
+/// Pure filter logic, unit tested against the bundled data.
+enum PlaceFilter {
+    static func places(_ places: [Place], category: String?, query: String) -> [Place] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return places.filter { place in
+            if let category,
+               place.category.trimmingCharacters(in: .whitespaces).lowercased()
+                != category.trimmingCharacters(in: .whitespaces).lowercased() {
+                return false
+            }
+            guard !q.isEmpty else { return true }
+            return place.name.localizedCaseInsensitiveContains(q)
+                || place.category.localizedCaseInsensitiveContains(q)
+                || place.description.localizedCaseInsensitiveContains(q)
+                || (place.detail?.localizedCaseInsensitiveContains(q) ?? false)
+                || (place.artist?.localizedCaseInsensitiveContains(q) ?? false)
+        }
+    }
+    static func amenities(_ amenities: [Amenity], type: String?) -> [Amenity] {
+        guard let type else { return amenities }
+        return amenities.filter { $0.type.lowercased() == type.lowercased() }
+    }
+}
