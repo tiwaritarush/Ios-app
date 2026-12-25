@@ -17,6 +17,13 @@ struct Place: Identifiable, Hashable, Codable {
     let lat: Double
     let lng: Double
     let description: String
+    var detail: String? = nil
+    var artist: String? = nil
+    var organisation: String? = nil
+    var timings: String? = nil
+    var dates: String? = nil
+    var imageURL: String? = nil
+    var officialURL: String? = nil
 
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: lat, longitude: lng)
@@ -27,7 +34,7 @@ struct Place: Identifiable, Hashable, Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, category, lat, lng, description
+        case id, name, category, lat, lng, description, detail, artist, organisation, timings, dates, imageURL, officialURL
     }
 
     init(id: String, name: String, category: String, lat: Double, lng: Double, description: String) {
@@ -53,6 +60,13 @@ struct Place: Identifiable, Hashable, Codable {
         lat = try container.decode(Double.self, forKey: .lat)
         lng = try container.decode(Double.self, forKey: .lng)
         description = try container.decodeIfPresent(String.self, forKey: .description) ?? ""
+        detail = try container.decodeIfPresent(String.self, forKey: .detail)
+        artist = try container.decodeIfPresent(String.self, forKey: .artist)
+        organisation = try container.decodeIfPresent(String.self, forKey: .organisation)
+        timings = try container.decodeIfPresent(String.self, forKey: .timings)
+        dates = try container.decodeIfPresent(String.self, forKey: .dates)
+        imageURL = try container.decodeIfPresent(String.self, forKey: .imageURL)
+        officialURL = try container.decodeIfPresent(String.self, forKey: .officialURL)
     }
 }
 

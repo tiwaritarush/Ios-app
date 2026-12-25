@@ -30,7 +30,11 @@
 		B1E000000000000000000018 = {isa = PBXBuildFile; fileRef = B1E000000000000000000017 /* places.json */; };
 		B1E000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.json; path = places.json; sourceTree = "<group>"; };
 		B1E000000000000000000101 = {isa = PBXBuildFile; fileRef = B1E000000000000000000102 /* walkways.json */; };
+		B1E000000000000000000203 = {isa = PBXBuildFile; fileRef = B1E000000000000000000204 /* amenities.json */; };
+		B1E000000000000000000201 = {isa = PBXBuildFile; fileRef = B1E000000000000000000202 /* events.json */; };
 		B1E000000000000000000102 = {isa = PBXFileReference; lastKnownFileType = text.json; path = walkways.json; sourceTree = "<group>"; };
+		B1E000000000000000000204 = {isa = PBXFileReference; lastKnownFileType = text.json; path = amenities.json; sourceTree = "<group>"; };
+		B1E000000000000000000202 = {isa = PBXFileReference; lastKnownFileType = text.json; path = events.json; sourceTree = "<group>"; };
 		B1E000000000000000000019 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B1E00000000000000000001A = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BiennaleMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1E00000000000000000001B = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BiennaleMapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -89,6 +93,8 @@
 				B1E000000000000000000015 /* Assets.xcassets */,
 				B1E000000000000000000017 /* places.json */,
 				B1E000000000000000000102 /* walkways.json */,
+				B1E000000000000000000204 /* amenities.json */,
+				B1E000000000000000000202 /* events.json */,
 				B1E000000000000000000019 /* Info.plist */,
 			);
 			path = BiennaleMap;
@@ -149,6 +155,8 @@
 				B1E000000000000000000016 /* Assets.xcassets */,
 				B1E000000000000000000018 /* places.json */,
 				B1E000000000000000000101 /* walkways.json */,
+				B1E000000000000000000203 /* amenities.json */,
+				B1E000000000000000000201 /* events.json */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

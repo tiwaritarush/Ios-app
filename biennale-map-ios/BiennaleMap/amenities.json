@@ -1,0 +1,349 @@
+{
+ "source": "OpenStreetMap Overpass API (overpass-api.de), around:900,28.6096,77.2437, OSM base 2026-12-25T11:41:17Z, ODbL. Biennale API /tmp/pqitems.json facilities checked: only 'Parking' (40 items), no facility coordinates, so no Biennale point added.",
+ "fetchedAt": "2026-12-25T11:43:19Z",
+ "amenities": [
+  {
+   "id": "osm-node-2416119668",
+   "name": "Gate",
+   "type": "gate",
+   "lat": 28.6088435,
+   "lng": 77.2422441,
+   "source": "OpenStreetMap",
+   "details": "Gate; entrance: main; access: permissive; approx 165 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-12894372007",
+   "name": "Charging station",
+   "type": "other",
+   "lat": 28.6112384,
+   "lng": 77.2449181,
+   "source": "OpenStreetMap",
+   "details": "Charging station; approx 218 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-2592537226",
+   "name": "Ticket office",
+   "type": "help",
+   "lat": 28.6084119,
+   "lng": 77.2415408,
+   "source": "OpenStreetMap",
+   "details": "Ticket office/counter; Entrance fee 300 rupees; approx 249 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-2592537272",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6075429,
+   "lng": 77.2452903,
+   "source": "OpenStreetMap",
+   "details": "Toilets; no fee; OSM check_date 2023-06-07; approx 276 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-139071817",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.6108997,
+   "lng": 77.2465683,
+   "source": "OpenStreetMap",
+   "details": "Parking; approx 315 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-1138075167",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.6081614,
+   "lng": 77.240831,
+   "source": "OpenStreetMap",
+   "details": "Parking; approx 323 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-10030936838",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6082327,
+   "lng": 77.2405546,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 343 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030680",
+   "name": "Gate 5A",
+   "type": "gate",
+   "lat": 28.6128413,
+   "lng": 77.2436366,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 360 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030679",
+   "name": "Gate 5B",
+   "type": "gate",
+   "lat": 28.6128598,
+   "lng": 77.24307,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 368 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-80439691",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.6070249,
+   "lng": 77.2411647,
+   "source": "OpenStreetMap",
+   "details": "Parking; approx 378 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-13809072174",
+   "name": "Ticket office",
+   "type": "help",
+   "lat": 28.612899,
+   "lng": 77.2452714,
+   "source": "OpenStreetMap",
+   "details": "Ticket office/counter; approx 398 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-5612013246",
+   "name": "Cafe Lota",
+   "type": "food",
+   "lat": 28.6131498,
+   "lng": 77.2426321,
+   "source": "OpenStreetMap",
+   "details": "Cafe; hours: Mo-Su 08:00-21:30; approx 408 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-13754983978",
+   "name": "Main entrance",
+   "type": "gate",
+   "lat": 28.6131578,
+   "lng": 77.2422409,
+   "source": "OpenStreetMap",
+   "details": "Entrance (main); approx 420 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-13809072175",
+   "name": "Main entrance",
+   "type": "gate",
+   "lat": 28.6130612,
+   "lng": 77.2455253,
+   "source": "OpenStreetMap",
+   "details": "Entrance (main); approx 424 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030783",
+   "name": "Gate 3",
+   "type": "gate",
+   "lat": 28.6126991,
+   "lng": 77.2467658,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 456 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030782",
+   "name": "Gate 2",
+   "type": "gate",
+   "lat": 28.6126402,
+   "lng": 77.2472048,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 481 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030672",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.613537,
+   "lng": 77.245913,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 488 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-13542196768",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6138618,
+   "lng": 77.2423727,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 491 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030781",
+   "name": "Gate 1",
+   "type": "gate",
+   "lat": 28.6125607,
+   "lng": 77.2475006,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 496 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030691",
+   "name": "Pragati Maidan Ticket Counter",
+   "type": "help",
+   "lat": 28.6140034,
+   "lng": 77.2451275,
+   "source": "OpenStreetMap",
+   "details": "Ticket office/counter; approx 509 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-5552863491",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6145511,
+   "lng": 77.2408155,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 618 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-292194595",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.610214,
+   "lng": 77.2372498,
+   "source": "OpenStreetMap",
+   "details": "Parking; approx 633 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602036223",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6151861,
+   "lng": 77.2412001,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 667 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602036222",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6159159,
+   "lng": 77.2420631,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 720 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-10603883052",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6159471,
+   "lng": 77.2460331,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 742 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-7138493213",
+   "name": "DGD Delhi High Court",
+   "type": "medical",
+   "lat": 28.6090129,
+   "lng": 77.2360929,
+   "source": "OpenStreetMap",
+   "details": "Clinic; Dispensaries; DELHI HIGH COURT CAMPUS, Sher Shah Road, Delhi High Court, Near India Gate; 011-23070962; approx 745 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602036224",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6161647,
+   "lng": 77.2415089,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 761 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11602030794",
+   "name": "Gate 11",
+   "type": "gate",
+   "lat": 28.6160295,
+   "lng": 77.2466074,
+   "source": "OpenStreetMap",
+   "details": "Gate; approx 769 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-10603883053",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.6163885,
+   "lng": 77.2452351,
+   "source": "OpenStreetMap",
+   "details": "Toilets; approx 770 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-698608846",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.6098481,
+   "lng": 77.2358175,
+   "source": "OpenStreetMap",
+   "details": "Parking; multi storey; parking building; approx 770 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-13290316401",
+   "name": "Toilets",
+   "type": "washroom",
+   "lat": 28.60989,
+   "lng": 77.2516529,
+   "source": "OpenStreetMap",
+   "details": "Toilets; female; approx 777 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-way-1248027235",
+   "name": "Parking",
+   "type": "parking",
+   "lat": 28.6111802,
+   "lng": 77.2358863,
+   "source": "OpenStreetMap",
+   "details": "Parking; surface; access: private; approx 783 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-5297002821",
+   "name": "Masala House",
+   "type": "food",
+   "lat": 28.6026965,
+   "lng": 77.2410926,
+   "source": "OpenStreetMap",
+   "details": "Restaurant; approx 809 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-3424254864",
+   "name": "Nathu Sweets",
+   "type": "food",
+   "lat": 28.6025805,
+   "lng": 77.2409575,
+   "source": "OpenStreetMap",
+   "details": "Restaurant; OSM check_date 2026-03-14; approx 825 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-6376583430",
+   "name": "Gate",
+   "type": "gate",
+   "lat": 28.6126585,
+   "lng": 77.2356694,
+   "source": "OpenStreetMap",
+   "details": "Gate; entrance: main; ref 1; approx 855 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-10649049407",
+   "name": "Kamal's",
+   "type": "food",
+   "lat": 28.6023974,
+   "lng": 77.2405965,
+   "source": "OpenStreetMap",
+   "details": "Fast food; OSM check_date 2026-03-14; approx 856 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-11557723722",
+   "name": "Ticket office",
+   "type": "help",
+   "lat": 28.6103854,
+   "lng": 77.2349355,
+   "source": "OpenStreetMap",
+   "details": "Ticket office/counter; approx 860 m from Purana Qila centre"
+  },
+  {
+   "id": "osm-node-3424252688",
+   "name": "ICICI Bank",
+   "type": "atm",
+   "lat": 28.601773,
+   "lng": 77.2413829,
+   "source": "OpenStreetMap",
+   "details": "Bank; ATM available; OSM check_date 2026-03-14; approx 899 m from Purana Qila centre"
+  }
+ ],
+ "note": "OpenStreetMap within 900m. No drinking water, pharmacy, first aid or cloakroom found in OSM nearby. Biennale API lists Parking as a facility without coordinates."
+}
