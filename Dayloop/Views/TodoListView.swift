@@ -508,20 +508,6 @@ struct QuickAddView: View {
             .background(Color.paper)
             .navigationTitle("New todo")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSearch = true
-                    } label: {
-                        Image(systemName: "magnifyingglass")
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(Color.inkSecondary)
-                            .frame(width: 44, height: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityLabel("Search todos")
-                }
-            }
             .tint(Color.ember)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
