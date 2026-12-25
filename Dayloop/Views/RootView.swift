@@ -16,6 +16,8 @@ enum DayloopTab: String, CaseIterable {
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query private var allTodos: [TodoItem]
+    @Query private var allPlans: [TrackerPlan]
     @State private var selectedTab: DayloopTab = .todo
     @State private var addRequest = 0
     @Namespace private var chromeNamespace
@@ -42,7 +44,41 @@ struct RootView: View {
         .sensoryFeedback(.selection, trigger: selectedTab)
         .task {
             DemoSeed.seedIfNeeded(in: modelContext)
+            refreshWidgetSnapshot()
         }
+        .onChange(of: widgetSnapshotFingerprint) {
+            refreshWidgetSnapshot()
+        }
+        .onOpenURL { url in
+            // Widget tap: dayloop://tracker or dayloop://todo
+            switch url.host {
+            case "tracker":
+                selectedTab = .tracker
+            case "todo":
+                selectedTab = .todo
+            default:
+                break
+            }
+        }
+    }
+
+    /// Changes whenever anything the widget shows changes, so the shared
+    /// snapshot and widget timelines stay current without polling.
+    private var widgetSnapshotFingerprint: String {
+        let todoPart = allTodos
+            .map { "\($0.id)|\($0.title)|\($0.isCompleted)|\($0.isTrashed)|\($0.myDayDate?.timeIntervalSince1970 ?? 0)|\($0.dueDate?.timeIntervalSince1970 ?? 0)" }
+            .joined(separator: ";")
+        let planPart = allPlans
+            .map { plan in
+                let today = plan.todayDay
+                return "\(plan.id)|\(plan.title)|\(plan.currentStreak)|\(today?.isCompleted ?? false)|\(today?.stateRaw ?? "")"
+            }
+            .joined(separator: ";")
+        return todoPart + "#" + planPart
+    }
+
+    private func refreshWidgetSnapshot() {
+        WidgetSnapshotWriter.refresh(todos: allTodos, plans: allPlans)
     }
 
     /// Floating Liquid Glass chrome: one untinted glass pane with a solid

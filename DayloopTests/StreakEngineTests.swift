@@ -127,4 +127,46 @@ extension StreakEngineTests {
         XCTAssertNil(parsed.dueDate)
         XCTAssertFalse(parsed.isStarred)
     }
+
+    // Reverse year countdown for the widget: 365 on 1 Jan, minus one a day.
+    func testYearCountdownStartsAt365() {
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2026, 1, 1), calendar: calendar),
+            365
+        )
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2026, 1, 2), calendar: calendar),
+            364
+        )
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2026, 1, 3), calendar: calendar),
+            363
+        )
+    }
+
+    func testYearCountdownEndsAtOne() {
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2026, 12, 31), calendar: calendar),
+            1
+        )
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2026, 12, 25), calendar: calendar),
+            7
+        )
+    }
+
+    func testYearCountdownLeapYear() {
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2028, 1, 1), calendar: calendar),
+            366
+        )
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2028, 2, 29), calendar: calendar),
+            307
+        )
+        XCTAssertEqual(
+            YearCountdown.daysRemainingInYear(on: date(2028, 12, 31), calendar: calendar),
+            1
+        )
+    }
 }

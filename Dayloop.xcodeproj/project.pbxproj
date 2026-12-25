@@ -32,6 +32,141 @@
 		A6070B9CF28E71610AA267AE = {isa = PBXBuildFile; fileRef = 59DAA59D477A91E75E0468AF /* Assets.xcassets */; };
 		59DAA59D477A91E75E0468AF = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7CDD5A7A80A94FF28865D604 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dayloop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		D17E00020000000000000001 = {isa = PBXBuildFile; fileRef = D17E00010000000000000001 /* WidgetSnapshot.swift */; };
+		D17E00010000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		D17E00020000000000000002 = {isa = PBXBuildFile; fileRef = D17E00010000000000000002 /* WidgetSnapshotWriter.swift */; };
+		D17E00010000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotWriter.swift; sourceTree = "<group>"; };
+		D17E00020000000000000003 = {isa = PBXBuildFile; fileRef = D17E00010000000000000003 /* DayloopWidget.swift */; };
+		D17E00010000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayloopWidget.swift; sourceTree = "<group>"; };
+		D17E00020000000000000004 = {isa = PBXBuildFile; fileRef = D17E00010000000000000001 /* WidgetSnapshot.swift */; };
+		D17E00010000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D17E00010000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DayloopWidget.entitlements; sourceTree = "<group>"; };
+		D17E00010000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dayloop.entitlements; sourceTree = "<group>"; };
+		D17E00010000000000000007 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D17E00010000000000000008 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DayloopWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D17E00020000000000000005 = {isa = PBXBuildFile; fileRef = D17E00010000000000000008 /* DayloopWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D17E00030000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D17E00010000000000000003 /* DayloopWidget.swift */,
+				D17E00010000000000000004 /* Info.plist */,
+				D17E00010000000000000005 /* DayloopWidget.entitlements */,
+			);
+			path = DayloopWidget;
+			sourceTree = "<group>";
+		};
+		D17E00040000000000000001 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D17E00020000000000000003 /* DayloopWidget.swift */,
+				D17E00020000000000000004 /* WidgetSnapshot.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D17E00040000000000000002 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D17E00040000000000000003 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D17E00040000000000000004 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D17E00020000000000000005 /* DayloopWidget.appex */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		D17E00050000000000000001 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DayloopWidget/DayloopWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DayloopWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tarush.dayloop.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+
+		D17E00050000000000000002 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DayloopWidget/DayloopWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DayloopWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tarush.dayloop.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+
+		D17E00050000000000000003 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D17E00050000000000000001,
+				D17E00050000000000000002,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D17E00060000000000000002 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D17E00060000000000000001;
+			remoteInfo = DayloopWidget;
+		};
+		D17E00060000000000000003 = {
+			isa = PBXTargetDependency;
+			target = D17E00060000000000000001 /* DayloopWidget */;
+			targetProxy = D17E00060000000000000002;
+		};
+		D17E00060000000000000001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D17E00050000000000000003;
+			buildPhases = (
+				D17E00040000000000000001,
+				D17E00040000000000000002,
+				D17E00040000000000000003,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DayloopWidget;
+			productName = DayloopWidget;
+			productReference = D17E00010000000000000008 /* DayloopWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		6A19805430F8290F0C0CDB06 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayloopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1D0524B025E57AFFF263442 = {
 			isa = PBXGroup;
@@ -54,6 +189,8 @@
 			children = (
 				3C42508442C48EB2F2FFC44A /* StreakEngine.swift */,
 				57C7F7F80EF0FBCCB9551CCA /* NotificationManager.swift */,
+				D17E00010000000000000001 /* WidgetSnapshot.swift */,
+				D17E00010000000000000002 /* WidgetSnapshotWriter.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -88,6 +225,8 @@
 				86B30826509D60ACFBFFFEC0 /* Components */,
 				38DF21AEF4612506D6BE5CBE /* Views */,
 				59DAA59D477A91E75E0468AF /* Assets.xcassets */,
+				D17E00010000000000000006 /* Dayloop.entitlements */,
+				D17E00010000000000000007 /* Info.plist */,
 			);
 			path = Dayloop;
 			sourceTree = "<group>";
@@ -105,6 +244,7 @@
 			children = (
 				7CDD5A7A80A94FF28865D604 /* Dayloop.app */,
 				6A19805430F8290F0C0CDB06 /* DayloopTests.xctest */,
+				D17E00010000000000000008 /* DayloopWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -114,6 +254,7 @@
 			children = (
 				96868832F640E0414CEFD08A /* Dayloop */,
 				A068D6523BDED15914E196CB /* DayloopTests */,
+				D17E00030000000000000001 /* DayloopWidget */,
 				2F3A6B1E78F896718625FF06 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -133,6 +274,8 @@
 				94B0C94F495ADCC9EA27A259 /* TrackerListView.swift */,
 				0A9BF59768AA206891FC736A /* TrackerEditorView.swift */,
 				061D537D326EC3B314507CAF /* TrackerDetailView.swift */,
+				D17E00020000000000000001 /* WidgetSnapshot.swift */,
+				D17E00020000000000000002 /* WidgetSnapshotWriter.swift */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -233,11 +376,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Dayloop/Dayloop.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Dayloop/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -256,11 +401,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Dayloop/Dayloop.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Dayloop/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -347,10 +494,12 @@
 				FD2C473147D3BA4F856E73B8,
 				8A85E5DF9C19518CB6114390,
 				03B1B987681973C4C1B9548F,
+				D17E00040000000000000004 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D17E00060000000000000003 /* DayloopWidget */,
 			);
 			name = Dayloop;
 			productName = Dayloop;
@@ -388,6 +537,9 @@
 					A8D7FF0E8B37F05A4C742628 = {
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = EAF9D81F24FEC3B2B7EB6F85;
+				};
+				D17E00060000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
 					};
 				};
 			};
@@ -406,6 +558,7 @@
 			targets = (
 				EAF9D81F24FEC3B2B7EB6F85 /* Dayloop */,
 				A8D7FF0E8B37F05A4C742628 /* DayloopTests */,
+				D17E00060000000000000001 /* DayloopWidget */,
 			);
 		};
 	};

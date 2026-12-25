@@ -67,9 +67,21 @@ An unsigned IPA cannot install directly. Sign it with your Apple Developer licen
 
 Notes for signing:
 
-- The bundle ID is `com.tarush.dayloop`. If your signing tool or team needs a different one, change it in the target's **Signing & Capabilities** tab, or in `PRODUCT_BUNDLE_IDENTIFIER` in the project settings.
+- The bundle ID is `com.tarush.dayloop`, and the home-screen widget extension is `com.tarush.dayloop.widget`. If your signing tool or team needs different ones, change them in each target's **Signing & Capabilities** tab, or in `PRODUCT_BUNDLE_IDENTIFIER` in the project settings. Keep the widget ID prefixed by the app ID.
+- **Widget + App Group:** the streak widget shares data with the app through the App Group `group.com.tarush.dayloop`, declared in both targets' entitlements. Your developer team provisioning must include that App Group for both the app and the widget, or the widget will show its empty state. In Xcode automatic signing this is handled when you select your team on **both** targets. With Sideloadly or AltStore/SideStore, enable app groups / keep the original entitlements when signing; if your tool strips entitlements or cannot register the App Group, the app still works and only the widget data sharing is affected.
 - For Ad Hoc distribution, your iPhone UDID must be registered in the Apple Developer portal under **Devices**. Sideloadly, AltStore, and Xcode automatic signing handle registration for development installs.
 - Your iPhone needs iOS 26 or later, because Dayloop uses Liquid Glass APIs.
+
+## Home-screen widget
+
+Long-press the home screen, tap **+**, and add **Dayloop Streak**:
+
+- **Small:** a crafted 3D flame, your streak as "X Days", and the reverse year countdown underneath (365 on 1 January, 364 the next day, down to 1 on 31 December; 366 in a leap year).
+- **Medium:** the same streak block on the left, today's tracker items on the right. If no tracker is due today it shows today's todos instead, and if both are empty it prompts you to add something to get started.
+- **Large:** streak header plus a longer today list.
+- Lock-screen circular and rectangular accessories show the flame and streak too.
+
+The app writes a small snapshot (streak, today's tracker items, today's todos) to the shared App Group whenever data changes, and the widget timeline rolls over at midnight so the countdown drops by one each day on its own. Tapping the widget opens Dayloop on the Tracker tab.
 
 ## Build locally on a Mac (optional)
 
