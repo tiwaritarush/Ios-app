@@ -69,7 +69,6 @@ struct TrackerDetailView: View {
         }
         .navigationTitle(plan.title)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
         .tint(Color.ember)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -114,6 +113,9 @@ struct TrackerDetailView: View {
         } message: {
             Text("This removes the tracker, its days, notes, and reminder.")
         }
+        .task {
+            StreakCare.applyAutoFreezeIfNeeded(to: plan)
+        }
         .sensoryFeedback(.success, trigger: checkCount)
         .animation(.easeInOut(duration: 0.22), value: celebrationMessage)
     }
@@ -152,6 +154,27 @@ struct TrackerDetailView: View {
 
             statsRow
 
+            if let milestone = plan.nextMilestone, plan.currentStreak > 0,
+               milestone - plan.currentStreak <= 3 {
+                Text("\(milestone - plan.currentStreak) more to \(milestone) days. One box keeps today alive.")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.ember)
+            } else if !plan.minimumVersion.isEmpty, let today = plan.todayDay,
+                      !today.isCompleted {
+                Text("Hard day version: \(plan.minimumVersion)")
+                    .font(.subheadline)
+                    .italic()
+                    .foregroundStyle(Color.inkSecondary)
+            }
+
+            if let forecast = plan.forecastFinishDate, !plan.isComplete {
+                Text("At one day at a time, you finish around \(forecast.formatted(.dateTime.day().month(.wide))).")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Color.inkSecondary)
+            }
+
+            todayActions
+
             VStack(alignment: .leading, spacing: 8) {
                 Text("Last 7 days")
                     .font(.caption.weight(.semibold))
@@ -179,7 +202,9 @@ struct TrackerDetailView: View {
                 statDivider
                 statColumn(value: "\(plan.bestStreak)", label: "Best streak")
                 statDivider
-                statColumn(value: "\(max(0, plan.totalDays - plan.completedCount))", label: "Days left")
+                statColumn(value: "\(plan.totalCheckIns)", label: "Check-ins")
+                statDivider
+                statColumn(value: "\(plan.freezesAvailable)", label: "Freezes", icon: "snowflake")
             }
             .padding(.vertical, 14)
             Rectangle()
@@ -219,6 +244,65 @@ struct TrackerDetailView: View {
         .accessibilityLabel("\(value) \(label)")
     }
 
+    // MARK: Today actions
+
+    @ViewBuilder
+    private var todayActions: some View {
+        if let today = plan.todayDay, !plan.isComplete {
+            VStack(alignment: .leading, spacing: 10) {
+                if StreakCare.needsRepair(plan: plan) {
+                    Text("Paused, not lost. Best is \(plan.bestStreak) and the tree keeps every day you did. Check today to pick the rhythm back up.")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                HStack(spacing: 10) {
+                    Button {
+                        toggle(today)
+                    } label: {
+                        Label(
+                            today.isCompleted ? "Today done" : "Check today",
+                            systemImage: today.isCompleted ? "checkmark.circle.fill" : "checkmark.circle"
+                        )
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 6)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(Color.ember)
+
+                    if !today.isCompleted {
+                        Button {
+                            restToday(today)
+                        } label: {
+                            Label("Rest today", systemImage: "leaf.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                                .padding(.horizontal, 6)
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    Spacer(minLength: 0)
+                    GlassStreakChip(streak: plan.currentStreak, freezes: plan.freezesAvailable)
+                }
+            }
+        }
+    }
+
+    private func restToday(_ day: TrackerDay) {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            day.stateRaw = "rest"
+            day.isCompleted = false
+            day.completedAt = nil
+        }
+        celebrationMessage = "Resting. Your streak is safe."
+        Task {
+            await NotificationManager.scheduleTrackerReminder(for: plan)
+            try? await Task.sleep(for: .seconds(2.6))
+            withAnimation { celebrationMessage = nil }
+        }
+    }
+
     // MARK: Tree
 
     private var treeTitle: some View {
@@ -255,12 +339,26 @@ struct TrackerDetailView: View {
                 }
                 .frame(width: 2)
 
-                FillCheckbox(
-                    isChecked: day.isCompleted,
-                    color: plan.colorOption.color,
-                    size: day.isToday ? 38 : 32
-                ) {
-                    toggle(day)
+                if day.isRest || day.isFrozen {
+                    ZStack {
+                        Circle()
+                            .fill(Color.surface)
+                        Circle()
+                            .strokeBorder(Color.hairline, lineWidth: 1.5)
+                        Image(systemName: day.isFrozen ? "snowflake" : "leaf.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.inkSecondary)
+                    }
+                    .frame(width: 32, height: 32)
+                    .accessibilityLabel(day.isFrozen ? "Freeze covered this day" : "Rest day")
+                } else {
+                    FillCheckbox(
+                        isChecked: day.isCompleted,
+                        color: plan.colorOption.color,
+                        size: day.isToday ? 38 : 32
+                    ) {
+                        toggle(day)
+                    }
                 }
                 .overlay {
                     if day.isToday {
@@ -292,6 +390,16 @@ struct TrackerDetailView: View {
                             Text("Today")
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(Color.ember)
+                        }
+                        if day.isRest {
+                            Text("Rest")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Color.doneGreen)
+                        }
+                        if day.isFrozen {
+                            Text("Freeze")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Color.inkSecondary)
                         }
                         if day.isCompleted {
                             Image(systemName: "checkmark.circle.fill")
@@ -349,9 +457,13 @@ struct TrackerDetailView: View {
 
     private func toggle(_ day: TrackerDay) {
         let wasComplete = plan.isComplete
+        let repairing = !day.isCompleted && day.isToday && StreakCare.needsRepair(plan: plan)
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
             day.isCompleted.toggle()
             day.completedAt = day.isCompleted ? Date() : nil
+            if day.isCompleted {
+                day.stateRaw = repairing ? "repaired" : ""
+            }
         }
 
         if day.isCompleted {

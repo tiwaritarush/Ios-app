@@ -14,6 +14,8 @@ struct TrackerEditorView: View {
     @State private var iconName: String
     @State private var reminderEnabled: Bool
     @State private var reminderTime: Date
+    @State private var minimumVersion: String
+    @State private var cadence: String
 
     private let iconChoices = [
         "flame.fill",
@@ -44,6 +46,13 @@ struct TrackerEditorView: View {
         components.minute = plan?.reminderMinute ?? 0
         let defaultReminder = Calendar.current.date(from: components) ?? Date()
         _reminderTime = State(initialValue: defaultReminder)
+        _minimumVersion = State(initialValue: plan?.minimumVersion ?? "")
+        _cadence = State(initialValue: plan?.cadenceRaw ?? "daily")
+    }
+
+    private var commitTitle: String {
+        let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? "Commit" : "Commit to \(totalDays) days"
     }
 
     private var canSave: Bool {
@@ -111,6 +120,20 @@ struct TrackerEditorView: View {
                             .accessibilityAddTraits(totalDays == preset ? [.isSelected] : [])
                         }
                     }
+                }
+
+                Section("Rhythm") {
+                    Picker("Cadence", selection: $cadence) {
+                        Text("Every day").tag("daily")
+                        Text("Weekdays").tag("weekdays")
+                        Text("3 days a week").tag("weekly3")
+                        Text("5 days a week").tag("weekly5")
+                    }
+                    TextField("Minimum version on a hard day", text: $minimumVersion)
+                        .font(.body)
+                    Text("One small check keeps the day alive. Two freezes protect the streak when life happens, and rest days never break it.")
+                        .font(.caption)
+                        .foregroundStyle(Color.inkSecondary)
                 }
 
                 Section("Schedule") {
@@ -205,7 +228,7 @@ struct TrackerEditorView: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(plan == nil ? "Create" : "Save") { save() }
+                    Button(plan == nil ? commitTitle : "Save") { save() }
                         .fontWeight(.semibold)
                         .disabled(!canSave)
                 }
@@ -235,6 +258,9 @@ struct TrackerEditorView: View {
             plan.reminderEnabled = reminderEnabled
             plan.reminderHour = reminderComponents.hour ?? 20
             plan.reminderMinute = reminderComponents.minute ?? 0
+            plan.minimumVersion = minimumVersion.trimmingCharacters(in: .whitespacesAndNewlines)
+            plan.cadenceRaw = cadence
+            plan.weeklyTarget = cadence == "weekly3" ? 3 : cadence == "weekly5" ? 5 : 7
 
             // Rebuild the tree for the new range, preserving completion and
             // notes for day numbers that still exist.
@@ -273,6 +299,9 @@ struct TrackerEditorView: View {
                 reminderHour: reminderComponents.hour ?? 20,
                 reminderMinute: reminderComponents.minute ?? 0
             )
+            newPlan.minimumVersion = minimumVersion.trimmingCharacters(in: .whitespacesAndNewlines)
+            newPlan.cadenceRaw = cadence
+            newPlan.weeklyTarget = cadence == "weekly3" ? 3 : cadence == "weekly5" ? 5 : 7
             modelContext.insert(newPlan)
             for dayNumber in 1...totalDays {
                 let date = calendar.date(

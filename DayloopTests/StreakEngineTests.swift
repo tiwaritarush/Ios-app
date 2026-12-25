@@ -70,3 +70,61 @@ final class StreakEngineTests: XCTestCase {
         XCTAssertFalse(StreakEngine.isMilestone(8))
     }
 }
+
+extension StreakEngineTests {
+    func testCoveredDayBridgesStreakWithoutIncrementing() {
+        let completed = [date(2026, 12, 21), date(2026, 12, 22), date(2026, 12, 24)]
+        let covered = [date(2026, 12, 23)]
+        XCTAssertEqual(
+            StreakEngine.currentStreak(
+                completedDates: completed,
+                coveredDates: covered,
+                today: date(2026, 12, 24),
+                calendar: calendar
+            ),
+            3
+        )
+    }
+
+    func testNextMilestone() {
+        XCTAssertEqual(StreakEngine.nextMilestone(after: 0), 3)
+        XCTAssertEqual(StreakEngine.nextMilestone(after: 6), 7)
+        XCTAssertEqual(StreakEngine.nextMilestone(after: 7), 14)
+        XCTAssertNil(StreakEngine.nextMilestone(after: 365))
+    }
+
+    func testQuickAddParsesTomorrowTimeAndStar() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 10))!
+        let parsed = QuickAddParser.parse(
+            "Call home tomorrow 6pm !important",
+            now: now,
+            calendar: calendar
+        )
+        XCTAssertEqual(parsed.title, "Call home")
+        XCTAssertTrue(parsed.isStarred)
+        XCTAssertEqual(
+            parsed.dueDate,
+            calendar.date(from: DateComponents(year: 2026, month: 12, day: 25, hour: 18))
+        )
+    }
+
+    func testQuickAddParsesRepeatAndTag() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 10))!
+        let parsed = QuickAddParser.parse(
+            "Revise graphs every day #dsa",
+            now: now,
+            calendar: calendar
+        )
+        XCTAssertEqual(parsed.title, "Revise graphs #dsa")
+        XCTAssertEqual(parsed.repeatRule, .daily)
+        XCTAssertEqual(parsed.tags, ["dsa"])
+        XCTAssertNotNil(parsed.dueDate)
+    }
+
+    func testQuickAddPlainTitleUntouched() {
+        let parsed = QuickAddParser.parse("Buy 2 tickets", calendar: calendar)
+        XCTAssertEqual(parsed.title, "Buy 2 tickets")
+        XCTAssertNil(parsed.dueDate)
+        XCTAssertFalse(parsed.isStarred)
+    }
+}

@@ -6,6 +6,8 @@ struct TrackerListView: View {
     @Query(sort: \TrackerPlan.createdAt, order: .reverse) private var plans: [TrackerPlan]
     @Query private var allDays: [TrackerDay]
 
+    var addRequest: Int = 0
+
     @State private var isAddingPlan = false
     @State private var editingPlan: TrackerPlan?
 
@@ -71,15 +73,17 @@ struct TrackerListView: View {
                 }
                 .scrollIndicators(.hidden)
 
-                AddCircleButton(label: "Add tracker") {
-                    isAddingPlan = true
-                }
-                .padding(.trailing, 22)
-                .padding(.bottom, 104)
             }
             .navigationTitle("Tracker")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.hidden, for: .navigationBar)
+            .onChange(of: addRequest) { _, _ in
+                isAddingPlan = true
+            }
+            .task {
+                for plan in plans {
+                    StreakCare.applyAutoFreezeIfNeeded(to: plan)
+                }
+            }
             .tint(Color.ember)
             .sheet(isPresented: $isAddingPlan) {
                 TrackerEditorView(plan: nil)
@@ -118,6 +122,20 @@ struct TrackerListView: View {
                 .font(.body)
                 .foregroundStyle(Color.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if let plan = plans.max(by: { $0.currentStreak < $1.currentStreak }),
+               !plans.isEmpty {
+                Text("Best \(plan.bestStreak) · \(plan.totalCheckIns) check-ins · \(plan.freezesAvailable) freezes left")
+                    .font(.caption.weight(.medium))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.inkSecondary)
+                if let milestone = plan.nextMilestone, milestone - plan.currentStreak <= 3,
+                   plan.currentStreak > 0 {
+                    Text("\(milestone - plan.currentStreak) more to \(milestone) days")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.ember)
+                }
+            }
 
             WeekDots(completedDates: completedDates)
                 .padding(.top, 12)
@@ -167,9 +185,20 @@ struct TrackerListView: View {
 
                 Spacer(minLength: 0)
 
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.inkSecondary)
+                if let today = plan.todayDay, !plan.isComplete {
+                    FillCheckbox(
+                        isChecked: today.isCompleted,
+                        color: plan.colorOption.color,
+                        size: 32
+                    ) {
+                        toggleToday(plan: plan, day: today)
+                    }
+                    .accessibilityLabel("Check off today for \(plan.title)")
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.inkSecondary)
+                }
             }
 
             ProgressBar(progress: plan.progress, color: plan.colorOption.color)
@@ -238,6 +267,15 @@ struct TrackerListView: View {
         ) {
             isAddingPlan = true
         }
+    }
+
+    private func toggleToday(plan: TrackerPlan, day: TrackerDay) {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            day.isCompleted.toggle()
+            day.completedAt = day.isCompleted ? Date() : nil
+            if day.isCompleted { day.stateRaw = "" }
+        }
+        Task { await NotificationManager.scheduleTrackerReminder(for: plan) }
     }
 
     private func delete(_ plan: TrackerPlan) {

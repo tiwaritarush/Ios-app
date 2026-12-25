@@ -119,6 +119,14 @@ final class TodoItem {
     var priorityRaw: Int
     var categoryRaw: String
     var reminderEnabled: Bool
+    // Added in the research redefinition; defaults keep SwiftData
+    // lightweight migration safe for existing stores.
+    var isStarred: Bool = false
+    var myDayDate: Date? = nil
+    var sortOrder: Double = 0
+    var stepsJSON: String = "[]"
+    var repeatRaw: String = ""
+    var isDeleted: Bool = false
 
     init(
         title: String,
@@ -159,6 +167,76 @@ final class TodoItem {
         guard let dueDate else { return false }
         return Calendar.current.isDateInToday(dueDate)
     }
+
+    var isInMyDay: Bool {
+        guard let myDayDate else { return false }
+        return Calendar.current.isDateInToday(myDayDate)
+    }
+
+    var repeatRule: TodoRepeat {
+        get { TodoRepeat(rawValue: repeatRaw) ?? .none }
+        set { repeatRaw = newValue.rawValue }
+    }
+
+    var steps: [TodoStep] {
+        get {
+            guard let data = stepsJSON.data(using: .utf8),
+                  let decoded = try? JSONDecoder().decode([TodoStep].self, from: data)
+            else { return [] }
+            return decoded
+        }
+        set {
+            if let data = try? JSONEncoder().encode(newValue),
+               let text = String(data: data, encoding: .utf8) {
+                stepsJSON = text
+            }
+        }
+    }
+
+    var completedStepCount: Int { steps.filter(\.isDone).count }
+
+    var tags: [String] {
+        title.split(separator: " ").compactMap { word in
+            word.hasPrefix("#") && word.count > 1 ? String(word.dropFirst()) : nil
+        }
+    }
+}
+
+enum TodoRepeat: String, CaseIterable, Identifiable {
+    case none = ""
+    case daily
+    case weekdays
+    case weekly
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .none: return "Never"
+        case .daily: return "Every day"
+        case .weekdays: return "Weekdays"
+        case .weekly: return "Every week"
+        }
+    }
+
+    func nextDate(after date: Date, calendar: Calendar = .current) -> Date? {
+        switch self {
+        case .none: return nil
+        case .daily: return calendar.date(byAdding: .day, value: 1, to: date)
+        case .weekly: return calendar.date(byAdding: .day, value: 7, to: date)
+        case .weekdays:
+            var next = calendar.date(byAdding: .day, value: 1, to: date) ?? date
+            while calendar.isDateInWeekend(next) {
+                next = calendar.date(byAdding: .day, value: 1, to: next) ?? next
+            }
+            return next
+        }
+    }
+}
+
+struct TodoStep: Codable, Identifiable, Equatable {
+    var id: UUID = UUID()
+    var title: String
+    var isDone: Bool = false
 }
 
 @Model
@@ -173,6 +251,10 @@ final class TrackerPlan {
     var reminderEnabled: Bool
     var reminderHour: Int
     var reminderMinute: Int
+    var freezesAvailable: Int = 2
+    var minimumVersion: String = ""
+    var cadenceRaw: String = "daily"
+    var weeklyTarget: Int = 7
 
     @Relationship(deleteRule: .cascade, inverse: \TrackerDay.plan)
     var days: [TrackerDay]
@@ -227,8 +309,28 @@ final class TrackerPlan {
         days.filter(\.isCompleted).map(\.date)
     }
 
+    var coveredDates: [Date] {
+        days.filter { $0.isRest || $0.isFrozen }.map(\.date)
+    }
+
     var currentStreak: Int {
-        StreakEngine.currentStreak(completedDates: completedDates, today: Date())
+        StreakEngine.currentStreak(
+            completedDates: completedDates,
+            coveredDates: coveredDates,
+            today: Date()
+        )
+    }
+
+    var totalCheckIns: Int { completedCount }
+
+    var nextMilestone: Int? {
+        StreakEngine.nextMilestone(after: currentStreak)
+    }
+
+    var forecastFinishDate: Date? {
+        let remaining = totalDays - completedCount
+        guard remaining > 0 else { return nil }
+        return Calendar.current.date(byAdding: .day, value: remaining - 1, to: Date())
     }
 
     var bestStreak: Int {
@@ -256,6 +358,7 @@ final class TrackerDay {
     var isCompleted: Bool
     var completedAt: Date?
     var note: String
+    var stateRaw: String = ""
     var plan: TrackerPlan?
 
     init(dayNumber: Int, date: Date, plan: TrackerPlan? = nil) {
@@ -268,6 +371,9 @@ final class TrackerDay {
         self.plan = plan
     }
 
+    var isRest: Bool { stateRaw == "rest" }
+    var isFrozen: Bool { stateRaw == "frozen" }
+    var isRepaired: Bool { stateRaw == "repaired" }
     var isToday: Bool { Calendar.current.isDateInToday(date) }
     var isFuture: Bool { date > Calendar.current.startOfDay(for: Date()) }
     var isPast: Bool { date < Calendar.current.startOfDay(for: Date()) }

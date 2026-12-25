@@ -40,16 +40,22 @@ enum NotificationManager {
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
 
         guard plan.reminderEnabled, !plan.isComplete else { return }
+        if let today = plan.todayDay, today.isRest || today.isFrozen {
+            return
+        }
         guard await requestPermission() else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = "\(plan.title) is waiting for you"
+        content.title = "\(plan.title): one box keeps today alive"
         if let today = plan.todayDay, today.isCompleted {
             content.body = "Today is already checked off. Tomorrow, we go again."
+        } else if let milestone = plan.nextMilestone,
+                  milestone - plan.currentStreak == 1, plan.currentStreak > 0 {
+            content.body = "One check-in reaches \(milestone) days."
         } else if plan.currentStreak > 0 {
-            content.body = "Your \(plan.currentStreak)-day streak is alive. One small check keeps the loop going."
+            content.body = "Your \(plan.currentStreak)-day streak is alive. \(plan.minimumVersion.isEmpty ? "One small check keeps the loop going." : plan.minimumVersion)"
         } else {
-            content.body = "One small step today starts a brand new streak."
+            content.body = "Yesterday was a gap, not the end. One box today restarts the rhythm."
         }
         content.sound = .default
         content.threadIdentifier = "dayloop.trackers"

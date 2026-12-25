@@ -15,7 +15,10 @@ enum DayloopTab: String, CaseIterable {
 
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedTab: DayloopTab = .todo
+    @State private var addRequest = 0
+    @Namespace private var chromeNamespace
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -24,57 +27,77 @@ struct RootView: View {
             Group {
                 switch selectedTab {
                 case .todo:
-                    TodoListView()
+                    TodoListView(addRequest: addRequest)
                 case .tracker:
-                    TrackerListView()
+                    TrackerListView(addRequest: addRequest)
                 }
             }
             .transition(.opacity)
 
-            liquidGlassPane
-                .padding(.horizontal, 54)
-                .padding(.bottom, 18)
+            bottomChrome
+                .padding(.horizontal, 20)
+                .padding(.bottom, 14)
         }
-        .animation(.easeInOut(duration: 0.2), value: selectedTab)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: selectedTab)
         .sensoryFeedback(.selection, trigger: selectedTab)
         .task {
             DemoSeed.seedIfNeeded(in: modelContext)
         }
     }
 
-    /// Floating Liquid Glass navigation pane: Todo on the left, Tracker on
-    /// the right. Ember marks the selected tab; the other stays ink.
-    private var liquidGlassPane: some View {
-        GlassEffectContainer(spacing: 14) {
-            HStack(spacing: 10) {
-                ForEach(DayloopTab.allCases, id: \.self) { tab in
-                    let isSelected = selectedTab == tab
-                    Button {
-                        selectedTab = tab
-                    } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: tab.icon)
-                                .font(.subheadline.weight(.semibold))
-                            Text(tab.rawValue)
-                                .font(.subheadline.weight(.semibold))
+    /// Floating Liquid Glass chrome: one untinted glass pane with a solid
+    /// ink selection pill, plus the single ember glassProminent add button.
+    /// Glass is chrome; the paper content scrolls underneath it.
+    private var bottomChrome: some View {
+        GlassEffectContainer(spacing: 12) {
+            HStack(spacing: 12) {
+                HStack(spacing: 0) {
+                    ForEach(DayloopTab.allCases, id: \.self) { tab in
+                        let isSelected = selectedTab == tab
+                        Button {
+                            selectedTab = tab
+                        } label: {
+                            HStack(spacing: 7) {
+                                Image(systemName: tab.icon)
+                                    .font(.subheadline.weight(.semibold))
+                                Text(tab.rawValue)
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                            .foregroundStyle(isSelected ? Color.paper : Color.ink)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 48)
+                            .background {
+                                if isSelected {
+                                    Capsule()
+                                        .fill(Color.ink)
+                                        .matchedGeometryEffect(
+                                            id: "selectionPill",
+                                            in: chromeNamespace
+                                        )
+                                }
+                            }
+                            .contentShape(Capsule())
                         }
-                        .foregroundStyle(isSelected ? Color.white : Color.ink)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .contentShape(Capsule())
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.rawValue)
+                        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                     }
-                    .buttonStyle(.plain)
-                    .glassEffect(
-                        isSelected
-                            ? .regular.tint(.ember).interactive()
-                            : .regular.interactive(),
-                        in: .capsule
-                    )
-                    .accessibilityLabel(tab.rawValue)
-                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
+                .padding(5)
+                .glassEffect(.regular, in: .capsule)
+
+                Button {
+                    addRequest += 1
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.title3.weight(.semibold))
+                        .frame(width: 58, height: 58)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Color.ember)
+                .accessibilityLabel(selectedTab == .todo ? "Add todo" : "Add tracker")
             }
-            .padding(7)
         }
         .shadow(color: Color.ink.opacity(0.16), radius: 18, y: 8)
     }
@@ -94,17 +117,27 @@ enum DemoSeed {
 
         let calendar = Calendar.current
         let now = Date()
-        let todayEvening = calendar.date(byAdding: .hour, value: 3, to: now) ?? now
+        let todayEvening = calendar.date(
+            bySettingHour: 18, minute: 30, second: 0, of: now
+        ) ?? now
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: now) ?? now
         let tomorrowMorning = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: tomorrow) ?? tomorrow
 
         let graphProblems = TodoItem(
-            title: "Finish graph problems set",
+            title: "Finish graph problems set #dsa",
             notes: "BFS, DFS, topological sort",
             dueDate: todayEvening,
             priority: .high,
             category: .study
         )
+        graphProblems.isStarred = true
+        graphProblems.myDayDate = calendar.startOfDay(for: now)
+        graphProblems.steps = [
+            TodoStep(title: "BFS on grid", isDone: true),
+            TodoStep(title: "DFS cycle check", isDone: true),
+            TodoStep(title: "Topological sort"),
+            TodoStep(title: "Write up notes")
+        ]
         let darnitReview = TodoItem(
             title: "Review Darnit PR comments",
             notes: "Cache invalidation thread",
@@ -112,12 +145,14 @@ enum DemoSeed {
             priority: .normal,
             category: .work
         )
+        darnitReview.isStarred = true
         let walk = TodoItem(
             title: "30 minute walk",
             priority: .normal,
             category: .health
         )
         walk.isCompleted = true
+        walk.myDayDate = calendar.startOfDay(for: now)
         walk.completedAt = calendar.date(byAdding: .hour, value: -1, to: now) ?? now
         let trainTickets = TodoItem(
             title: "Book train tickets",
@@ -126,7 +161,13 @@ enum DemoSeed {
             priority: .normal,
             category: .personal
         )
-        for todo in [graphProblems, darnitReview, walk, trainTickets] {
+        let readPaper = TodoItem(
+            title: "Read the tarpit paper again",
+            notes: "Note what still holds up",
+            priority: .normal,
+            category: .study
+        )
+        for todo in [graphProblems, darnitReview, walk, trainTickets, readPaper] {
             modelContext.insert(todo)
         }
 
@@ -143,6 +184,7 @@ enum DemoSeed {
             reminderHour: 20,
             reminderMinute: 0
         )
+        plan.minimumVersion = "One problem, even an easy one"
         modelContext.insert(plan)
         for dayNumber in 1...10 {
             let date = calendar.date(byAdding: .day, value: dayNumber - 1, to: startDate) ?? startDate

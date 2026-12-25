@@ -374,3 +374,62 @@ extension View {
             .shadow(color: Color.ink.opacity(0.06), radius: 12, y: 4)
     }
 }
+
+/// Floating streak chip: regular Liquid Glass, untinted, flame carries the
+/// colour. Only for surfaces that truly float over scrolling content.
+struct GlassStreakChip: View {
+    var streak: Int
+    var freezes: Int = 0
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "flame.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(streak > 0 ? Color.ember : Color.inkSecondary)
+            Text("\(streak)")
+                .font(.subheadline.weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(Color.ink)
+                .contentTransition(.numericText())
+            if freezes > 0 {
+                Image(systemName: "snowflake")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.inkSecondary)
+                Text("\(freezes)")
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.inkSecondary)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+        .glassEffect(.regular, in: .capsule)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(streak) day streak, \(freezes) freezes left")
+    }
+}
+
+/// Small glass Undo toast, shown above the bottom chrome after completing,
+/// deleting, or rescheduling. Every destructive swipe gets one.
+struct UndoToast: View {
+    var message: String
+    var undo: () -> Void
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Text(message)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.ink)
+                .lineLimit(1)
+            Button("Undo", action: undo)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Color.ember)
+                .frame(minHeight: 44)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 4)
+        .glassEffect(.regular, in: .capsule)
+        .shadow(color: Color.ink.opacity(0.16), radius: 16, y: 6)
+        .accessibilityElement(children: .contain)
+    }
+}
