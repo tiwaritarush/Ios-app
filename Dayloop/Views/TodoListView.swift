@@ -27,7 +27,7 @@ struct TodoListView: View {
     @State private var undoToken = 0
 
     private var todos: [TodoItem] {
-        allTodos.filter { !$0.isDeleted }
+        allTodos.filter { !$0.isTrashed }
     }
 
     private var searched: [TodoItem] {
@@ -708,10 +708,10 @@ struct TodoListView: View {
     private func delete(_ todo: TodoItem) {
         NotificationManager.cancelTodoReminder(for: todo.id)
         withAnimation {
-            todo.isDeleted = true
+            todo.isTrashed = true
         }
         showUndo(message: "Deleted \(todo.title)") {
-            todo.isDeleted = false
+            todo.isTrashed = false
             Task { await NotificationManager.scheduleTodoReminder(for: todo) }
         }
     }

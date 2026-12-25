@@ -84,7 +84,7 @@ struct ProgressBar: View {
                     .fill(Color.hairline)
                 Capsule()
                     .fill(color)
-                    .frame(width: proxy.size.width * max(0, min(1, progress)))
+                    .frame(width: proxy.size.width * CGFloat(max(0, min(1, progress))))
             }
         }
         .frame(height: height)

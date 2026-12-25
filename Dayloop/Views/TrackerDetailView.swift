@@ -114,7 +114,7 @@ struct TrackerDetailView: View {
             Text("This removes the tracker, its days, notes, and reminder.")
         }
         .task {
-            StreakCare.applyAutoFreezeIfNeeded(to: plan)
+            await StreakCare.applyAutoFreezeIfNeeded(to: plan)
         }
         .sensoryFeedback(.success, trigger: checkCount)
         .animation(.easeInOut(duration: 0.22), value: celebrationMessage)
@@ -339,25 +339,27 @@ struct TrackerDetailView: View {
                 }
                 .frame(width: 2)
 
-                if day.isRest || day.isFrozen {
-                    ZStack {
-                        Circle()
-                            .fill(Color.surface)
-                        Circle()
-                            .strokeBorder(Color.hairline, lineWidth: 1.5)
-                        Image(systemName: day.isFrozen ? "snowflake" : "leaf.fill")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.inkSecondary)
-                    }
-                    .frame(width: 32, height: 32)
-                    .accessibilityLabel(day.isFrozen ? "Freeze covered this day" : "Rest day")
-                } else {
-                    FillCheckbox(
-                        isChecked: day.isCompleted,
-                        color: plan.colorOption.color,
-                        size: day.isToday ? 38 : 32
-                    ) {
-                        toggle(day)
+                Group {
+                    if day.isRest || day.isFrozen {
+                        ZStack {
+                            Circle()
+                                .fill(Color.surface)
+                            Circle()
+                                .strokeBorder(Color.hairline, lineWidth: 1.5)
+                            Image(systemName: day.isFrozen ? "snowflake" : "leaf.fill")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color.inkSecondary)
+                        }
+                        .frame(width: 32, height: 32)
+                        .accessibilityLabel(day.isFrozen ? "Freeze covered this day" : "Rest day")
+                    } else {
+                        FillCheckbox(
+                            isChecked: day.isCompleted,
+                            color: plan.colorOption.color,
+                            size: day.isToday ? 38 : 32
+                        ) {
+                            toggle(day)
+                        }
                     }
                 }
                 .overlay {
@@ -513,7 +515,7 @@ private struct DayNoteEditorView: View {
     @State private var note: String
 
     init(day: TrackerDay, planTitle: String) {
-        self.day = day
+        self._day = Bindable(wrappedValue: day)
         self.planTitle = planTitle
         _note = State(initialValue: day.note)
     }

@@ -64,7 +64,7 @@ struct TodoEditorView: View {
                     ForEach($steps) { $step in
                         HStack(spacing: 10) {
                             Button {
-                                step.isDone.toggle()
+                                $step.wrappedValue.isDone.toggle()
                             } label: {
                                 Image(systemName: step.isDone ? "checkmark.circle.fill" : "circle")
                                     .foregroundStyle(step.isDone ? Color.doneGreen : Color.inkSecondary)

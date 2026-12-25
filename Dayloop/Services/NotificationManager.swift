@@ -34,6 +34,7 @@ enum NotificationManager {
     /// Schedules (or replaces) the daily streak reminder for a tracker plan.
     /// Call after creating/editing a plan, and after checking off today so the
     /// copy can celebrate instead of nagging.
+    @MainActor
     static func scheduleTrackerReminder(for plan: TrackerPlan) async {
         let center = UNUserNotificationCenter.current()
         let identifier = trackerIdentifier(for: plan.id)
@@ -78,6 +79,7 @@ enum NotificationManager {
             .removePendingNotificationRequests(withIdentifiers: [trackerIdentifier(for: planID)])
     }
 
+    @MainActor
     static func scheduleTodoReminder(for todo: TodoItem) async {
         let center = UNUserNotificationCenter.current()
         let identifier = todoIdentifier(for: todo.id)

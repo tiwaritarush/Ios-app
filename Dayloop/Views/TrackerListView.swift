@@ -81,7 +81,7 @@ struct TrackerListView: View {
             }
             .task {
                 for plan in plans {
-                    StreakCare.applyAutoFreezeIfNeeded(to: plan)
+                    await StreakCare.applyAutoFreezeIfNeeded(to: plan)
                 }
             }
             .tint(Color.ember)

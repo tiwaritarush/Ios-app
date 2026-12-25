@@ -126,7 +126,9 @@ final class TodoItem {
     var sortOrder: Double = 0
     var stepsJSON: String = "[]"
     var repeatRaw: String = ""
-    var isDeleted: Bool = false
+    // Soft-delete flag. Named isTrashed, not isDeleted: isDeleted is
+    // reserved by PersistentModel / NSManagedObject.
+    var isTrashed: Bool = false
 
     init(
         title: String,
