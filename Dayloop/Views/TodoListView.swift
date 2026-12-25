@@ -137,12 +137,6 @@ struct TodoListView: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .searchable(
-                    text: $searchText,
-                    isPresented: $showSearch,
-                    placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: "Search"
-                )
 
                 if let undoMessage {
                     UndoToast(message: undoMessage) {
@@ -171,6 +165,12 @@ struct TodoListView: View {
             .tint(Color.ember)
             .sheet(isPresented: $isQuickAdding) {
                 QuickAddView()
+            }
+            .sheet(isPresented: $showSearch) {
+                TodoSearchView { todo in
+                    showSearch = false
+                    editingTodo = todo
+                }
             }
             .sheet(item: $editingTodo) { todo in
                 TodoEditorView(todo: todo)
@@ -564,5 +564,75 @@ struct QuickAddView: View {
         } else {
             dismiss()
         }
+    }
+}
+
+
+/// Search lives behind the toolbar icon, never on the main screen.
+struct TodoSearchView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Query(sort: \TodoItem.createdAt, order: .reverse) private var allTodos: [TodoItem]
+    @State private var query = ""
+    @FocusState private var isFocused: Bool
+    var onSelect: (TodoItem) -> Void
+
+    private var results: [TodoItem] {
+        let visible = allTodos.filter { !$0.isTrashed }
+        guard !query.isEmpty else { return visible }
+        return visible.filter {
+            $0.title.localizedCaseInsensitiveContains(query)
+                || $0.notes.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    TextField("Search todos", text: $query)
+                        .font(.body)
+                        .focused($isFocused)
+                        .autocorrectionDisabled()
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
+                Section {
+                    ForEach(results) { todo in
+                        Button {
+                            onSelect(todo)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(todo.isCompleted ? Color.doneGreen : Color.inkSecondary)
+                                Text(todo.title)
+                                    .font(.body)
+                                    .foregroundStyle(todo.isCompleted ? Color.inkSecondary : Color.ink)
+                                    .strikethrough(todo.isCompleted, color: Color.inkSecondary)
+                                Spacer()
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparatorTint(Color.hairline)
+                    }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Color.paper)
+            .navigationTitle("Search")
+            .navigationBarTitleDisplayMode(.inline)
+            .tint(Color.ember)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+            .onAppear { isFocused = true }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
     }
 }
