@@ -1,5 +1,6 @@
 import CoreLocation
 import SwiftUI
+import UserNotifications
 
 /// Every place matching the current search and filter, nearest first.
 struct PlaceListView: View {
@@ -96,7 +97,6 @@ struct PlaceListView: View {
     }
 }
 
-import UserNotifications
 
 /// Daily programme: Today, Tomorrow, Upcoming, Saved. Star to track,
 /// reminder 30 minutes before, mark attended. Tap shows it on the map.

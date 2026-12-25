@@ -63,7 +63,7 @@ extension PlaceStore {
 
     /// Refresh the programme from the public Biennale API; bundled
     /// events.json stays as the offline fallback if this fails.
-    func refreshEvents() async {
+    @MainActor func refreshEvents() async {
         let urlString = "https://indiabiennale.culture.gov.in/booking-api/api/v1/items?pageSize=200&venueId=3d532a3d-dec4-4b44-b796-2c7dfbaa9c5f"
         guard let url = URL(string: urlString),
               let (data, response) = try? await URLSession.shared.data(from: url),

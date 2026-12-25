@@ -177,7 +177,7 @@ struct ContentView: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .sheet(item: Binding(
+        .sheet(item: Binding<Place?>(
             get: { selectedPlace },
             set: { if $0 == nil { selectedPlaceID = nil } }
         )) { place in
@@ -380,7 +380,7 @@ struct ContentView: View {
                 .frame(height: 36)
         }
         .buttonStyle(.plain)
-        .contentShape(.capsule)
+        .contentShape(Capsule())
         .glassEffect(
             isSelected ? .regular.tint(.ember).interactive() : .regular.interactive(),
             in: .capsule
