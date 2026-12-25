@@ -155,9 +155,9 @@ struct EventsView: View {
                             : "The programme refreshes from the Biennale site when you are online."))
                 } else {
                     List {
-                        ForEach(groups, id: \.0) { title, dayEvents in
-                            Section(title) {
-                                ForEach(dayEvents) { event in
+                        ForEach(groups, id: \.0) { group in
+                            Section(group.0) {
+                                ForEach(group.1) { event in
                                     row(event)
                                 }
                             }
@@ -289,10 +289,11 @@ struct EventDetailSheet: View {
             VStack(alignment: .leading, spacing: 14) {
                 if let imageURL = event.imageURL, let url = URL(string: imageURL) {
                     AsyncImage(url: url) { phase in
-                        if case .success(let image) = phase {
-                            image.resizable().scaledToFill()
-                        } else {
+                        ZStack {
                             Color.ember.opacity(0.15)
+                            if case .success(let image) = phase {
+                                image.resizable().scaledToFill()
+                            }
                         }
                     }
                     .frame(height: 180).frame(maxWidth: .infinity).clipped()

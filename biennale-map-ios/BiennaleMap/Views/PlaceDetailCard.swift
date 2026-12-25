@@ -21,11 +21,11 @@ struct PlaceDetailSheet: View {
             VStack(alignment: .leading, spacing: 14) {
                 if let imageURL = place.imageURL, let url = URL(string: imageURL) {
                     AsyncImage(url: url) { phase in
-                        switch phase {
-                        case .success(let image):
-                            image.resizable().scaledToFill()
-                        default:
+                        ZStack {
                             heroPlaceholder
+                            if case .success(let image) = phase {
+                                image.resizable().scaledToFill()
+                            }
                         }
                     }
                     .frame(height: 190)
