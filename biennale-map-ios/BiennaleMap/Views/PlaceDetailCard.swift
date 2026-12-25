@@ -20,3 +20,12 @@ func openDirections(name: String, coordinate: CLLocationCoordinate2D) {
     item.name = name
     item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
 }
+
+struct PlaceDetailCard: View {
+    let place: Place
+    let reference: CLLocationCoordinate2D
+    let referenceIsUser: Bool
+    let heading: Double?
+    let onClose: () -> Void
+    var body: some View { Text(place.name) }
+}

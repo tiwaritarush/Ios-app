@@ -27,12 +27,7 @@ struct ContentView: View {
     @State private var selectedPlaceID: String?
     @State private var searchText = ""
     @State private var selectedCategory: String?
-    /// Amenity subfilter: washroom, water, food, parking, help, medical,
-    /// atm, gate. Nil means amenities are not being browsed.
-    @State private var selectedAmenityType: String?
-    @State private var selectedAmenity: Amenity?
     @State private var showingList = false
-    @State private var showingEvents = false
     @State private var permissionCardDismissed = false
     /// When the camera was last moved by code, so a user pan (which breaks
     /// follow) can be told apart from our own follow updates.
@@ -60,13 +55,8 @@ struct ContentView: View {
     }
 
     private var isFiltering: Bool {
-        selectedCategory != nil || selectedAmenityType != nil
+        selectedCategory != nil
             || !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    private var filteredAmenities: [Amenity] {
-        guard let selectedAmenityType else { return [] }
-        return PlaceFilter.amenities(store.amenities, type: selectedAmenityType)
     }
 
     private var showsClusters: Bool {
@@ -119,15 +109,16 @@ struct ContentView: View {
     }
 
     private var filteredPlaces: [Place] {
-        // Amenity browsing replaces place pins with amenity pins.
-        if selectedAmenityType != nil { return [] }
-        return PlaceFilter.places(store.places, category: selectedCategory, query: searchText)
-    }
-
-    private var detailPlaceBinding: Binding<Place?> {
-        Binding(get: { selectedPlace }, set: { newValue in
-            if newValue == nil { selectedPlaceID = nil }
-        })
+        store.places.filter { place in
+            if let selectedCategory, place.category != selectedCategory {
+                return false
+            }
+            let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !query.isEmpty else { return true }
+            return place.name.localizedCaseInsensitiveContains(query)
+                || place.category.localizedCaseInsensitiveContains(query)
+                || place.description.localizedCaseInsensitiveContains(query)
+        }
     }
 
     private var selectedPlace: Place? {
@@ -147,7 +138,6 @@ struct ContentView: View {
             VStack(spacing: 10) {
                 searchBar
                 categoryChips
-                if selectedAmenityType != nil { amenityChips }
                 if store.usingFallbackData {
                     Text("Sample data: places.json could not be loaded")
                         .font(.caption2.weight(.medium))
@@ -157,10 +147,16 @@ struct ContentView: View {
                         .glassEffect(.regular, in: .capsule)
                 }
                 Spacer()
-                if isFiltering {
-                    filterStatus
-                }
-                if selectedPlace == nil, shouldShowPermissionCard {
+                if let selectedPlace {
+                    PlaceDetailCard(
+                        place: selectedPlace,
+                        reference: referenceCoordinate,
+                        referenceIsUser: locationManager.location != nil,
+                        heading: locationManager.heading,
+                        onClose: { selectedPlaceID = nil }
+                    )
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                } else if shouldShowPermissionCard {
                     permissionCard
                 }
                 bottomControls
@@ -183,52 +179,6 @@ struct ContentView: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .sheet(item: detailPlaceBinding) { place in
-            PlaceDetailSheet(
-                place: place,
-                reference: referenceCoordinate,
-                referenceIsUser: locationManager.location != nil,
-                heading: locationManager.heading
-            )
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-        }
-        .sheet(item: $selectedAmenity) { amenity in
-            AmenityDetailSheet(
-                amenity: amenity,
-                reference: referenceCoordinate,
-                referenceIsUser: locationManager.location != nil
-            )
-            .presentationDetents([.medium])
-            .presentationDragIndicator(.visible)
-        }
-        .sheet(isPresented: $showingEvents) {
-            EventsView(
-                events: store.events,
-                places: store.places,
-                reference: referenceCoordinate,
-                referenceIsUser: locationManager.location != nil
-            ) { event in
-                showingEvents = false
-                if let placeID = event.placeID,
-                   let place = store.places.first(where: { $0.id == placeID }) {
-                    select(place, centerOnMap: true)
-                } else {
-                    followMode = .free
-                    lastProgrammaticMove = Date()
-                    withAnimation {
-                        cameraPosition = .region(MKCoordinateRegion(
-                            center: store.center.coordinate,
-                            span: MKCoordinateSpan(latitudeDelta: 0.004, longitudeDelta: 0.004)))
-                    }
-                }
-            }
-            .presentationDetents([.large])
-            .presentationDragIndicator(.visible)
-        }
-        .task { await store.refreshEvents() }
-        .onChange(of: selectedCategory) { _, _ in fitToFiltered() }
-        .onChange(of: selectedAmenityType) { _, _ in fitToFiltered() }
         .onChange(of: locationManager.location) { _, _ in
             if followMode != .free {
                 applyFollow(animated: true)
@@ -284,18 +234,12 @@ struct ContentView: View {
                     .tag(cluster.id)
                 }
             }
-            ForEach(filteredAmenities) { amenity in
-                Annotation(amenity.name, coordinate: amenity.coordinate) {
-                    AmenityPin(amenity: amenity)
-                        .onTapGesture { selectedAmenity = amenity }
-                }
-            }
             ForEach(unclusteredPlaces) { place in
                 Annotation(place.name, coordinate: place.coordinate) {
                     PlacePin(
                         place: place,
                         isSelected: place.id == selectedPlaceID,
-                        showsLabel: zoomTier == .detailed || isFiltering || place.id == selectedPlaceID,
+                        showsLabel: zoomTier == .detailed || place.id == selectedPlaceID,
                         isCompact: zoomTier != .detailed
                     )
                 }
@@ -353,19 +297,13 @@ struct ContentView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
-                    chip(title: "All", isSelected: selectedCategory == nil && selectedAmenityType == nil) {
+                    chip(title: "All", isSelected: selectedCategory == nil) {
                         selectedCategory = nil
-                        selectedAmenityType = nil
                     }
                     ForEach(store.categories, id: \.self) { category in
                         chip(title: category, isSelected: selectedCategory == category) {
-                            selectedAmenityType = nil
                             selectedCategory = selectedCategory == category ? nil : category
                         }
-                    }
-                    chip(title: "Amenities", isSelected: selectedAmenityType != nil) {
-                        selectedCategory = nil
-                        selectedAmenityType = selectedAmenityType == nil ? "washroom" : nil
                     }
                 }
                 .padding(.horizontal, 2)
@@ -382,8 +320,6 @@ struct ContentView: View {
                 .padding(.horizontal, 14)
                 .frame(height: 36)
         }
-        .buttonStyle(.plain)
-        .contentShape(Capsule())
         .glassEffect(
             isSelected ? .regular.tint(.ember).interactive() : .regular.interactive(),
             in: .capsule
@@ -408,23 +344,6 @@ struct ContentView: View {
             .glassEffect(.regular.interactive(), in: .capsule)
             .shadow(color: Color.ink.opacity(0.14), radius: 14, y: 5)
             .accessibilityLabel("Show places list, nearest first")
-
-            Button {
-                showingEvents = true
-            } label: {
-                HStack(spacing: 7) {
-                    Image(systemName: "calendar")
-                    Text("Events")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .foregroundStyle(Color.ink)
-                .padding(.horizontal, 18)
-                .frame(height: 52)
-            }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .capsule)
-            .shadow(color: Color.ink.opacity(0.14), radius: 14, y: 5)
-            .accessibilityLabel("Show daily events")
 
             Spacer()
 
@@ -480,64 +399,6 @@ struct ContentView: View {
         case .free: return "Centre on my location"
         case .follow: return "Following my location. Tap for heading-up."
         case .followHeading: return "Heading-up. Tap to stop following."
-        }
-    }
-
-    private var amenityChips: some View {
-        let types: [(String, String)] = [
-            ("washroom", "Washrooms"), ("water", "Water"), ("food", "Food"),
-            ("parking", "Parking"), ("help", "Help"), ("medical", "Medical"),
-            ("atm", "ATM"), ("gate", "Gates")
-        ]
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(types, id: \.0) { pair in
-                    chip(title: pair.1, isSelected: selectedAmenityType == pair.0) {
-                        selectedAmenityType = pair.0
-                    }
-                }
-            }
-            .padding(.horizontal, 2).padding(.vertical, 2)
-        }
-    }
-
-    private var filterStatus: some View {
-        let text: String
-        if let selectedAmenityType {
-            let count = filteredAmenities.count
-            text = count == 0
-                ? "No \(selectedAmenityType) locations found nearby in OpenStreetMap data"
-                : "\(count) \(selectedAmenityType) location\(count == 1 ? "" : "s") nearby"
-        } else if let selectedCategory {
-            text = "\(filteredPlaces.count) \(selectedCategory) place\(filteredPlaces.count == 1 ? "" : "s")"
-        } else {
-            text = "\(filteredPlaces.count) result\(filteredPlaces.count == 1 ? "" : "s")"
-        }
-        return Text(text)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(Color.ink)
-            .padding(.horizontal, 12).padding(.vertical, 7)
-            .glassEffect(.regular, in: .capsule)
-    }
-
-    /// Frame the filtered pins so a filter never looks empty just because
-    /// its places were off-screen.
-    private func fitToFiltered() {
-        let coords = selectedAmenityType != nil
-            ? filteredAmenities.map(\.coordinate)
-            : filteredPlaces.map(\.coordinate)
-        guard !coords.isEmpty else { return }
-        let lats = coords.map(\.latitude), lngs = coords.map(\.longitude)
-        let center = CLLocationCoordinate2D(
-            latitude: (lats.min()! + lats.max()!) / 2,
-            longitude: (lngs.min()! + lngs.max()!) / 2)
-        let span = MKCoordinateSpan(
-            latitudeDelta: max((lats.max()! - lats.min()!) * 1.5, 0.0028),
-            longitudeDelta: max((lngs.max()! - lngs.min()!) * 1.5, 0.0028))
-        followMode = .free
-        lastProgrammaticMove = Date()
-        withAnimation(.easeInOut(duration: 0.5)) {
-            cameraPosition = .region(MKCoordinateRegion(center: center, span: span))
         }
     }
 
