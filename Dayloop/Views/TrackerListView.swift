@@ -83,7 +83,9 @@ struct TrackerListView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .center, spacing: 14) {
+            DayloopLogoMark(size: 44)
+            VStack(alignment: .leading, spacing: 6) {
             Text("Tracker")
                 .font(.serif(.largeTitle))
                 .foregroundStyle(Color.ink)
@@ -99,6 +101,7 @@ struct TrackerListView: View {
                         .foregroundStyle(Color.inkSecondary)
                         .contentTransition(.numericText())
                 }
+            }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

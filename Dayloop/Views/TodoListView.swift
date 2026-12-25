@@ -186,7 +186,9 @@ struct TodoListView: View {
     // MARK: Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        HStack(alignment: .center, spacing: 14) {
+            DayloopLogoMark(size: 44)
+            VStack(alignment: .leading, spacing: 4) {
             Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)))
                 .font(.subheadline)
                 .foregroundStyle(Color.inkSecondary)
@@ -198,6 +200,7 @@ struct TodoListView: View {
                     .font(.subheadline)
                     .foregroundStyle(Color.inkSecondary)
                     .contentTransition(.numericText())
+            }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

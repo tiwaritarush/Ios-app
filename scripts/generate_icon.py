@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Generate Dayloop's 1024x1024 app icon using only the Python standard library.
+"""Generate Dayloop's full iPhone app icon set.
 
 The icon is the app in miniature: warm paper with a faint dot grid, an ink
-loop ring with a gap, and an ember check mark. It is generated in CI because
-the repository is pushed as text; the PNG itself is not stored in git.
+loop ring with a gap, and an ember check mark. Icons are generated in CI
+because the repository is pushed as text; the PNGs are not stored in git.
+
+Every size listed in AppIcon.appiconset/Contents.json is written next to the
+1024 marketing icon: a single 1024 entry with idiom "iphone" is not a valid
+slot and produces no home-screen icon at all, so the full set is generated.
 """
 
 import math
@@ -88,8 +92,8 @@ def pixel(x, y):
     return tuple(int(round(clamp01(c) * 255)) for c in color)
 
 
-def write_png_pil(path):
-    """Fast path when Pillow is available; draws the same icon with shapes."""
+def render_master_pil():
+    """Fast path when Pillow is available; draws the icon at 2x master size."""
     from PIL import Image, ImageDraw
 
     scale = 2
@@ -133,17 +137,26 @@ def write_png_pil(path):
         r = 42 * scale
         draw.ellipse([px - r, py - r, px + r, py + r], fill=ember + (255,))
 
-    image = image.resize((SIZE, SIZE), Image.LANCZOS)
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, "PNG")
+    return image
 
 
-def write_png(path):
+def write_png(path, size=SIZE):
     raw = bytearray()
-    for y in range(SIZE):
+    samples = 3 if size < SIZE else 1
+    for y in range(size):
         raw.append(0)  # filter: none
-        for x in range(SIZE):
-            raw.extend(pixel(x, y))
+        for x in range(size):
+            totals = [0, 0, 0]
+            for sy in range(samples):
+                for sx in range(samples):
+                    px = (x + (sx + 0.5) / samples) * SIZE / size
+                    py = (y + (sy + 0.5) / samples) * SIZE / size
+                    r, g, b = pixel(px, py)
+                    totals[0] += r
+                    totals[1] += g
+                    totals[2] += b
+            count = samples * samples
+            raw.extend(round(t / count) for t in totals)
 
     def chunk(kind, data):
         return (
@@ -154,19 +167,41 @@ def write_png(path):
         )
 
     png = b"\x89PNG\r\n\x1a\n"
-    png += chunk(b"IHDR", struct.pack(">IIBBBBB", SIZE, SIZE, 8, 2, 0, 0, 0))
+    png += chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(bytes(raw), 9))
     png += chunk(b"IEND", b"")
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(png)
 
 
+# filename -> pixel size, matching AppIcon.appiconset/Contents.json
+ICON_SET = {
+    "AppIcon-20@2x.png": 40,
+    "AppIcon-20@3x.png": 60,
+    "AppIcon-29@2x.png": 58,
+    "AppIcon-29@3x.png": 87,
+    "AppIcon-40@2x.png": 80,
+    "AppIcon-40@3x.png": 120,
+    "AppIcon-60@2x.png": 120,
+    "AppIcon-60@3x.png": 180,
+    "AppIcon-1024.png": 1024,
+}
+
+
 if __name__ == "__main__":
-    output = sys.argv[1] if len(sys.argv) > 1 else (
+    output = Path(sys.argv[1] if len(sys.argv) > 1 else (
         "Dayloop/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-    )
+    ))
+    directory = output.parent
+    directory.mkdir(parents=True, exist_ok=True)
     try:
-        write_png_pil(output)
+        from PIL import Image
+
+        master = render_master_pil()
+        for filename, size in ICON_SET.items():
+            master.resize((size, size), Image.LANCZOS).save(directory / filename, "PNG")
     except Exception:
-        write_png(output)
-    print(f"Wrote {output}")
+        for filename, size in ICON_SET.items():
+            write_png(directory / filename, size)
+    for filename, size in ICON_SET.items():
+        print(f"Wrote {directory / filename} ({size}x{size})")

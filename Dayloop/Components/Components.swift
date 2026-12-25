@@ -70,6 +70,42 @@ struct DayloopBackground: View {
     }
 }
 
+/// The Dayloop mark: an ink loop ring with a gap at the top right and an
+/// ember check inside, drawn to match the app icon. Used small, next to the
+/// Today and Tracker headers. No container, no badge, just the mark.
+struct DayloopLogoMark: View {
+    var size: CGFloat = 36
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .trim(from: 0.07, to: 0.93)
+                .stroke(
+                    Color.ink,
+                    style: StrokeStyle(lineWidth: size * 0.13, lineCap: .round)
+                )
+                .rotationEffect(.degrees(-52))
+                .padding(size * 0.07)
+
+            Path { path in
+                path.move(to: CGPoint(x: size * 0.36, y: size * 0.53))
+                path.addLine(to: CGPoint(x: size * 0.47, y: size * 0.64))
+                path.addLine(to: CGPoint(x: size * 0.66, y: size * 0.38))
+            }
+            .stroke(
+                Color.ember,
+                style: StrokeStyle(
+                    lineWidth: size * 0.11,
+                    lineCap: .round,
+                    lineJoin: .round
+                )
+            )
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
 /// Thin progress line. Replaces the old progress ring: progress supports the
 /// content, it is not the content.
 struct ProgressBar: View {
