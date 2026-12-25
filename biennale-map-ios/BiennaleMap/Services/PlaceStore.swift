@@ -13,7 +13,7 @@ final class PlaceStore: ObservableObject {
     @Published var amenities: [Amenity] = []
     @Published var events: [BiennaleEvent] = []
 
-    init(bundle: Bundle = .main) {
+    init(bundle: Bundle = Bundle(for: PlaceStore.self)) {
         if let url = bundle.url(forResource: "places", withExtension: "json"),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(VenueData.self, from: data),
@@ -48,7 +48,7 @@ final class PlaceStore: ObservableObject {
 }
 
 extension PlaceStore {
-    func loadExtras(bundle: Bundle = .main) {
+    func loadExtras(bundle: Bundle = Bundle(for: PlaceStore.self)) {
         if let url = bundle.url(forResource: "amenities", withExtension: "json"),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(AmenityData.self, from: data) {
