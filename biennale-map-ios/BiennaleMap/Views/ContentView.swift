@@ -488,9 +488,9 @@ struct ContentView: View {
         ]
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(types, id: \.0) { type, title in
-                    chip(title: title, isSelected: selectedAmenityType == type) {
-                        selectedAmenityType = type
+                ForEach(types, id: \.0) { pair in
+                    chip(title: pair.1, isSelected: selectedAmenityType == pair.0) {
+                        selectedAmenityType = pair.0
                     }
                 }
             }
