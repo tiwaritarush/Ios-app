@@ -124,6 +124,12 @@ struct ContentView: View {
         return PlaceFilter.places(store.places, category: selectedCategory, query: searchText)
     }
 
+    private var detailPlaceBinding: Binding<Place?> {
+        Binding(get: { selectedPlace }, set: { newValue in
+            if newValue == nil { selectedPlaceID = nil }
+        })
+    }
+
     private var selectedPlace: Place? {
         guard let selectedPlaceID else { return nil }
         return store.places.first { $0.id == selectedPlaceID }
@@ -177,10 +183,7 @@ struct ContentView: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .sheet(item: Binding<Place?>(
-            get: { selectedPlace },
-            set: { if $0 == nil { selectedPlaceID = nil } }
-        )) { place in
+        .sheet(item: detailPlaceBinding) { place in
             PlaceDetailSheet(
                 place: place,
                 reference: referenceCoordinate,
@@ -524,9 +527,6 @@ struct ContentView: View {
             ? filteredAmenities.map(\.coordinate)
             : filteredPlaces.map(\.coordinate)
         guard !coords.isEmpty else { return }
-        if let selectedPlaceID, !filteredPlaces.contains(where: { $0.id == selectedPlaceID }) {
-            self.selectedPlaceID = nil
-        }
         let lats = coords.map(\.latitude), lngs = coords.map(\.longitude)
         let center = CLLocationCoordinate2D(
             latitude: (lats.min()! + lats.max()!) / 2,
