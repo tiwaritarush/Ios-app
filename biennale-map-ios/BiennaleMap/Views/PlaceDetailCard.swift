@@ -9,12 +9,6 @@ struct PlaceDetailSheet: View {
     let heading: Double?
     var body: some View { Text(place.name) }
 }
-struct AmenityDetailSheet: View {
-    let amenity: Amenity
-    let reference: CLLocationCoordinate2D
-    let referenceIsUser: Bool
-    var body: some View { Text(amenity.name) }
-}
 func openDirections(name: String, coordinate: CLLocationCoordinate2D) {
     let item = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
     item.name = name
