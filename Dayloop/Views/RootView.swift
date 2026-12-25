@@ -154,7 +154,11 @@ enum DemoSeed {
             priority: .normal,
             category: .personal
         )
-        for todo in [graphProblems, walk, trainTickets] {
+        let reviseNotes = TodoItem(title: "Revise DSA notes", priority: .normal, category: .study)
+        reviseNotes.myDayDate = calendar.startOfDay(for: now)
+        let callHome = TodoItem(title: "Call home", priority: .normal, category: .personal)
+        callHome.myDayDate = calendar.startOfDay(for: now)
+        for todo in [graphProblems, reviseNotes, callHome, walk, trainTickets] {
             modelContext.insert(todo)
         }
 

@@ -10,6 +10,7 @@ struct TodoListView: View {
     var addRequest: Int = 0
 
     @State private var searchText = ""
+    @State private var showSearch = false
     @State private var editingTodo: TodoItem?
     @State private var isQuickAdding = false
     @State private var completionCount = 0
@@ -138,7 +139,8 @@ struct TodoListView: View {
                 .scrollContentBackground(.hidden)
                 .searchable(
                     text: $searchText,
-                    placement: .navigationBarDrawer(displayMode: .automatic),
+                    isPresented: $showSearch,
+                    placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Search"
                 )
 
@@ -152,6 +154,20 @@ struct TodoListView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSearch = true
+                    } label: {
+                        Image(systemName: "magnifyingglass")
+                            .font(.body.weight(.medium))
+                            .foregroundStyle(Color.inkSecondary)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Search todos")
+                }
+            }
             .tint(Color.ember)
             .sheet(isPresented: $isQuickAdding) {
                 QuickAddView()
@@ -492,6 +508,20 @@ struct QuickAddView: View {
             .background(Color.paper)
             .navigationTitle("New todo")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSearch = true
+                    } label: {
+                        Image(systemName: "magnifyingglass")
+                            .font(.body.weight(.medium))
+                            .foregroundStyle(Color.inkSecondary)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Search todos")
+                }
+            }
             .tint(Color.ember)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
