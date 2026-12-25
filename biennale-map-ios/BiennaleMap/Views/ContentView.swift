@@ -716,3 +716,32 @@ struct ClusterPin: View {
             .accessibilityLabel("\(count) places. Tap to zoom in.")
     }
 }
+
+/// Amenity pin: small teal disc with the amenity symbol and a short label.
+struct AmenityPin: View {
+    let amenity: Amenity
+
+    var body: some View {
+        VStack(spacing: 3) {
+            ZStack {
+                Circle()
+                    .fill(Color(red: 0.08, green: 0.45, blue: 0.48))
+                Image(systemName: amenity.symbol)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Color.white)
+            }
+            .frame(width: 30, height: 30)
+            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+            .shadow(color: Color.ink.opacity(0.3), radius: 4, y: 2)
+
+            Text(amenity.label)
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Color.ink)
+                .lineLimit(1)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.paper.opacity(0.88), in: .capsule)
+        }
+        .accessibilityLabel("\(amenity.name), \(amenity.label)")
+    }
+}

@@ -14,7 +14,7 @@ final class PlaceStore: ObservableObject {
     @Published var events: [BiennaleEvent] = []
 
     init(bundle: Bundle = Bundle(for: PlaceStore.self)) {
-        if let url = bundle.url(forResource: "places", withExtension: "json"),
+        if let url = Self.resourceURL("places", preferred: bundle),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(VenueData.self, from: data),
            !decoded.places.isEmpty {
@@ -29,11 +29,24 @@ final class PlaceStore: ObservableObject {
             usingFallbackData = true
         }
         loadExtras(bundle: bundle)
-        if let url = bundle.url(forResource: "walkways", withExtension: "json"),
+        if let url = Self.resourceURL("walkways", preferred: bundle),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(VenueData.WalkwayData.self, from: data) {
             walkways = decoded.walkways
         }
+    }
+
+
+    /// Bundled JSON lives in the app bundle; in unit tests the preferred
+    /// bundle can differ, so search the usual candidates before giving up.
+    static func resourceURL(_ name: String, preferred: Bundle) -> URL? {
+        let candidates = [preferred, .main, Bundle(for: PlaceStore.self)] + Bundle.allBundles
+        for candidate in candidates {
+            if let url = candidate.url(forResource: name, withExtension: "json") {
+                return url
+            }
+        }
+        return nil
     }
 
     /// Distinct categories in first-appearance order, for the filter chips.
@@ -49,12 +62,12 @@ final class PlaceStore: ObservableObject {
 
 extension PlaceStore {
     func loadExtras(bundle: Bundle = Bundle(for: PlaceStore.self)) {
-        if let url = bundle.url(forResource: "amenities", withExtension: "json"),
+        if let url = Self.resourceURL("amenities", preferred: bundle),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(AmenityData.self, from: data) {
             amenities = decoded.amenities
         }
-        if let url = bundle.url(forResource: "events", withExtension: "json"),
+        if let url = Self.resourceURL("events", preferred: bundle),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode(EventData.self, from: data) {
             events = decoded.events
