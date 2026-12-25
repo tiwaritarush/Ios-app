@@ -1,0 +1,321 @@
+{
+  "venue": "Purana Qila",
+  "center": {
+    "lat": 28.6096,
+    "lng": 77.2437
+  },
+  "places": [
+    {
+      "id": "swiss-embassy",
+      "name": "Bara Darwaza",
+      "category": "Embassy",
+      "lat": 28.608819,
+      "lng": 77.242203,
+      "description": "Bara Darwaza"
+    },
+    {
+      "id": "audi",
+      "name": "Panchtattva Pavilion by Seetu Kohli Home",
+      "category": "Partner",
+      "lat": 28.608885,
+      "lng": 77.24302,
+      "description": "Panchtattva Pavilion by Seetu Kohli Home"
+    },
+    {
+      "id": "event-sher-mandal",
+      "name": "The Infinite Circle",
+      "category": "Event",
+      "lat": 28.608081,
+      "lng": 77.243049,
+      "description": "Event at Sher Mandal."
+    },
+    {
+      "id": "rmz",
+      "name": "Three Measures of the World",
+      "category": "Partner",
+      "lat": 28.60794,
+      "lng": 77.243191,
+      "description": "Three Measures of the World"
+    },
+    {
+      "id": "pav",
+      "name": "Jhulā: St+art Foundation",
+      "category": "Pavilion",
+      "lat": 28.607344,
+      "lng": 77.244192,
+      "description": "Jhulā: St+art Foundation"
+    },
+    {
+      "id": "north-east",
+      "name": "Echoes of the Soil: Return of the Heritage, 2026",
+      "category": "Site",
+      "lat": 28.607182,
+      "lng": 77.243891,
+      "description": "Echoes of the Soil: Return of the Heritage, 2026"
+    },
+    {
+      "id": "event-behind-tricolour",
+      "name": "(AKS) A series of art installations by Vibhor Sogani",
+      "category": "Event",
+      "lat": 28.606773,
+      "lng": 77.244743,
+      "description": "(AKS) A series of art installations by Vibhor Sogani"
+    },
+    {
+      "id": "serendipity",
+      "name": "BuSHOW - The Many Faces of Hungary",
+      "category": "Event",
+      "lat": 28.607023,
+      "lng": 77.245135,
+      "description": "BuSHOW - The Many Faces of Hungary"
+    },
+    {
+      "id": "dag",
+      "name": "Through Me Runs the Ancient Water",
+      "category": "Gallery",
+      "lat": 28.607175,
+      "lng": 77.245399,
+      "description": "Through Me Runs the Ancient Water"
+    },
+    {
+      "id": "hospitality",
+      "name": "METAPRISIM",
+      "category": "Hospitality",
+      "lat": 28.60731,
+      "lng": 77.245554,
+      "description": "METAPRISIM"
+    },
+    {
+      "id": "amenities",
+      "name": "Turning Point",
+      "category": "Amenities",
+      "lat": 28.607258,
+      "lng": 77.245761,
+      "description": "Turning Point"
+    },
+    {
+      "id": "pav-payal-seema",
+      "name": "A Living Light: Contemporary Indian Craftsmanship",
+      "category": "Pavilion",
+      "lat": 28.608298,
+      "lng": 77.24401,
+      "description": "A Living Light: Contemporary Indian Craftsmanship"
+    },
+    {
+      "id": "dhoomil",
+      "name": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH",
+      "category": "Gallery",
+      "lat": 28.609084,
+      "lng": 77.243438,
+      "description": "Gallery of Raepatriated and Confiscated Antiquities-ASI and IIH"
+    },
+    {
+      "id": "student-entry",
+      "name": "36 Positions by Navid Tschopp",
+      "category": "Entry",
+      "lat": 28.609276,
+      "lng": 77.244063,
+      "description": "36 Positions by Navid Tschopp"
+    },
+    {
+      "id": "student-ardee",
+      "name": "Between Stone and Soil",
+      "category": "Entry",
+      "lat": 28.609288,
+      "lng": 77.246017,
+      "description": "Between Stone and Soil"
+    },
+    {
+      "id": "pati",
+      "name": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)",
+      "category": "Site",
+      "lat": 28.609318,
+      "lng": 77.24544,
+      "description": "Bihar Museum: The Sacred Water: Chhath Puja and Pind Daan, Abheraj Baldota Foundation: Swaranim, Indian Museum: Dialogues Across Time: The Golden Rising (A Prelude)"
+    },
+    {
+      "id": "skh-vip",
+      "name": "The Charpai Project and Hakchang—Polang",
+      "category": "Site",
+      "lat": 28.609595,
+      "lng": 77.244374,
+      "description": "The Charpai Project and Hakchang—Polang"
+    },
+    {
+      "id": "asi-museum",
+      "name": "Anant: A Rare 18th Century Mahabharata Scroll",
+      "category": "Museum",
+      "lat": 28.610758,
+      "lng": 77.24439,
+      "description": "Anant: A Rare 18th Century Mahabharata Scroll"
+    },
+    {
+      "id": "excavation",
+      "name": "The Mirror Men",
+      "category": "Site",
+      "lat": 28.611215,
+      "lng": 77.243458,
+      "description": "The Mirror Men"
+    },
+    {
+      "id": "jsw",
+      "name": "Panchamahabhuta",
+      "category": "Partner",
+      "lat": 28.611378,
+      "lng": 77.243315,
+      "description": "Panchamahabhuta"
+    },
+    {
+      "id": "hospitality-jsw",
+      "name": "J J SCHOOL OF ART",
+      "category": "Hospitality",
+      "lat": 28.611797,
+      "lng": 77.242899,
+      "description": "J J SCHOOL OF ART"
+    },
+    {
+      "id": "hungary",
+      "name": "ODISHA STATE",
+      "category": "Embassy",
+      "lat": 28.612128,
+      "lng": 77.242443,
+      "description": "ODISHA STATE"
+    },
+    {
+      "id": "storage",
+      "name": "Sculptures from Satish Gujral",
+      "category": "Site",
+      "lat": 28.612075,
+      "lng": 77.242169,
+      "description": "Sculptures from Satish Gujral"
+    },
+    {
+      "id": "nmacc",
+      "name": "UAE",
+      "category": "Gallery",
+      "lat": 28.611931,
+      "lng": 77.241933,
+      "description": "UAE"
+    },
+    {
+      "id": "pav-states",
+      "name": "AMAR RAMESH PHOTOGRAPHY",
+      "category": "Pavilion",
+      "lat": 28.611865,
+      "lng": 77.241874,
+      "description": "AMAR RAMESH PHOTOGRAPHY"
+    },
+    {
+      "id": "student-entry-gate",
+      "name": "Her Well Speaks by Chila Kumari Burman",
+      "category": "Entry",
+      "lat": 28.61186,
+      "lng": 77.241708,
+      "description": "Her Well Speaks by Chila Kumari Burman"
+    },
+    {
+      "id": "knma-moc",
+      "name": "STUDENTS BIENNALE (ARDEE FOUNDATION)",
+      "category": "Gallery",
+      "lat": 28.612049,
+      "lng": 77.24093,
+      "description": "STUDENTS BIENNALE (ARDEE FOUNDATION)"
+    },
+    {
+      "id": "knma",
+      "name": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026",
+      "category": "Gallery",
+      "lat": 28.611084,
+      "lng": 77.241578,
+      "description": "The Continuing Threadline—Keynote Exhibition of Sui Dhaga 2026"
+    },
+    {
+      "id": "knma-premjish",
+      "name": "When These Walls Talk",
+      "category": "Gallery",
+      "lat": 28.61098,
+      "lng": 77.241528,
+      "description": "When These Walls Talk"
+    },
+    {
+      "id": "sui-dhaga-ahad-anhad",
+      "name": "Unsettled Matter/s by Roobina Karode and Premjish Achari",
+      "category": "Event",
+      "lat": 28.610295,
+      "lng": 77.241558,
+      "description": "Unsettled Matter/s by Roobina Karode and Premjish Achari"
+    },
+    {
+      "id": "odissa",
+      "name": "Wheels",
+      "category": "Site",
+      "lat": 28.611334,
+      "lng": 77.242206,
+      "description": "Wheels"
+    },
+    {
+      "id": "british-council",
+      "name": "Chaturdhara: Bhagvad Gita, A Living Text",
+      "category": "Institution",
+      "lat": 28.611288,
+      "lng": 77.242239,
+      "description": "Chaturdhara: Bhagvad Gita, A Living Text"
+    },
+    {
+      "id": "three-measures",
+      "name": "GALLERIE NVYA",
+      "category": "Event",
+      "lat": 28.611248,
+      "lng": 77.242265,
+      "description": "GALLERIE NVYA"
+    },
+    {
+      "id": "arushi-arts-kingdom-netherlands",
+      "name": "A Shared Sky Pavilion holds 'The Chairs Between Us'",
+      "category": "Gallery",
+      "lat": 28.611117,
+      "lng": 77.241955,
+      "description": "A Shared Sky Pavilion holds 'The Chairs Between Us'"
+    },
+    {
+      "id": "uae-stir",
+      "name": "Rannjogini",
+      "category": "Site",
+      "lat": 28.610997,
+      "lng": 77.242668,
+      "description": "Rannjogini"
+    },
+    {
+      "id": "amar-rajesh-photography",
+      "name": "Kingdom of Earth",
+      "category": "Gallery",
+      "lat": 28.61029,
+      "lng": 77.242244,
+      "description": "Kingdom of Earth"
+    },
+    {
+      "id": "repatriation-iih-x-asi",
+      "name": "Shadows of the Arches",
+      "category": "Pavilion",
+      "lat": 28.610084,
+      "lng": 77.242544,
+      "description": "Shadows of the Arches"
+    },
+    {
+      "id": "the-mirror-within-naresh-kumavat",
+      "name": "STIR (MOAT)",
+      "category": "Pavilion",
+      "lat": 28.608848,
+      "lng": 77.240492,
+      "description": "STIR (MOAT)"
+    },
+    {
+      "id": "godrej-pavilion-pq",
+      "name": "Godrej Pavilion",
+      "category": "Pavilion",
+      "lat": 28.6108225,
+      "lng": 77.2417731,
+      "description": ""
+    }
+  ]
+}
